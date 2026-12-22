@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "doc_id": "A101010S60J02000011Z",
+      "action": "exclude",
+      "correction_reason": "test_record_excluded",
+      "expected_before": {
+        "case_title_raw": "test01",
+        "applied_provisions_raw": "111"
+      },
+      "evidence": "DC004/DC005にテスト値（事件名test01・適用法条111）が残存していることを確認済み（2026-12-21全件監査）。"
+    },
+    {
+      "doc_id": "H070217H06K07000103_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "独禁法関係民事事件判決及び決定"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事事件判決及び決定」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "H070217H06K07002414_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "独禁法関係民事事件判決及び決定"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事事件判決及び決定」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "H080927H06K08000025_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "独禁法関係民事事件判決及び決定"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事事件判決及び決定」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "H101010S60J02000011Z",
+      "action": "exclude",
+      "correction_reason": "test_record_excluded",
+      "expected_before": {
+        "case_title_raw": "test01",
+        "applied_provisions_raw": "111"
+      },
+      "evidence": "DC004/DC005にテスト値（事件名test01・適用法条111）が残存していることを確認済み（2026-12-21全件監査）。"
+    },
+    {
+      "doc_id": "H120323H12K07000002_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "独禁法関係民事訴訟判決"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事訴訟判決」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "H210309H21G05000012_",
+      "action": "correct",
+      "correction_reason": "category_corrected_from_dc005",
+      "expected_before": {
+        "category_raw": "審決",
+        "issuing_body_raw": "東京高等裁判所",
+        "decision_subtype_raw": "決定"
+      },
+      "corrected": {
+        "category": "決定",
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004種別バッジは「審決」だが裁判所名(東京高等裁判所)があり、DC005 h3細区分が「決定」であることを確認済み。"
+    },
+    {
+      "doc_id": "H250225H24H03000956_",
+      "action": "correct",
+      "correction_reason": "category_corrected_from_dc005",
+      "expected_before": {
+        "category_raw": "審決",
+        "issuing_body_raw": "東京地方裁判所",
+        "decision_subtype_raw": "判決"
+      },
+      "corrected": {
+        "category": "判決",
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004種別バッジは「審決」だが裁判所名(東京地方裁判所)があり、DC005 h3細区分が「判決」であることを確認済み。"
+    },
+    {
+      "doc_id": "H260131H24G09000023_",
+      "action": "correct",
+      "correction_reason": "category_corrected_from_dc005",
+      "expected_before": {
+        "category_raw": "審決",
+        "issuing_body_raw": "東京高等裁判所",
+        "decision_subtype_raw": "判決"
+      },
+      "corrected": {
+        "category": "判決",
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004種別バッジは「審決」だが裁判所名(東京高等裁判所)があり、DC005 h3細区分が「判決」であることを確認済み。"
+    },
+    {
+      "doc_id": "R020326H30G01000256K",
+      "action": "correct",
+      "correction_reason": "category_corrected_from_dc005",
+      "expected_before": {
+        "category_raw": "審決",
+        "issuing_body_raw": "東京地方裁判所民事第8部",
+        "decision_subtype_raw": "判決"
+      },
+      "corrected": {
+        "category": "判決",
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004種別バッジは「審決」だが裁判所名(東京地方裁判所民事第8部)があり、DC005 h3細区分が「判決」であることを確認済み。"
+    },
+    {
+      "doc_id": "R030121R02G02000122K",
+      "action": "correct",
+      "correction_reason": "category_corrected_from_dc005",
+      "expected_before": {
+        "category_raw": "審決",
+        "issuing_body_raw": "東京高等裁判所第3特別部",
+        "decision_subtype_raw": "判決"
+      },
+      "corrected": {
+        "category": "判決",
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004種別バッジは「審決」だが裁判所名(東京高等裁判所第3特別部)があり、DC005 h3細区分が「判決」であることを確認済み。"
+    },
+    {
+      "doc_id": "R060531R03G09000011K",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "判決"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「判決」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "S261128S70X99000001_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "審決違反等告発に関する裁判所の判決"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「審決違反等告発に関する裁判所の判決」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "S320301S32K02000089_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "判決・決定"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「判決・決定」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "S450916S42K09001485_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "独禁法関係民事訴訟判決"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事訴訟判決」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "S470623S46K09000004_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "独禁法関係民事訴訟判決"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事訴訟判決」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "S490205S49G09000062_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "審決取消訴訟判決"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「審決取消訴訟判決」により裁判所裁判であることを確認済み。"
+    },
+    {
+      "doc_id": "S600326S56K04000065_",
+      "action": "correct",
+      "correction_reason": "issuing_body_kind_confirmed_from_dc005",
+      "expected_before": {
+        "category_raw": "判決",
+        "issuing_body_raw": "",
+        "decision_subtype_raw": "独占禁止法関係行政事件判決"
+      },
+      "corrected": {
+        "issuing_body_kind": "court"
+      },
+      "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独占禁止法関係行政事件判決」により裁判所裁判であることを確認済み。"
+    }
+  ]
+}

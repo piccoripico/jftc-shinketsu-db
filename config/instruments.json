@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "instruments": [
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "H10_5"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "新聞業における景品類の提供に関する事項の制限",
+      "law_number": "平成10年公正取引委員会告示第5号",
+      "enacted_date": "1998-04-10"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "H17_11"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "大規模小売業者による納入業者との取引における特定の不公正な取引方法",
+      "law_number": "平成17年公正取引委員会告示第11号",
+      "enacted_date": "2005-05-13"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S28_11"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "不公正な取引方法（旧一般指定）",
+      "law_number": "昭和28年公正取引委員会告示第11号",
+      "enacted_date": "1953-09-01"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S29_7"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "百貨店業における特定の不公正な取引方法",
+      "law_number": "昭和29年公正取引委員会告示第7号",
+      "enacted_date": "1954-12-21"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S30_3"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "新聞業における特定の不公正な取引方法（昭和30年指定）",
+      "law_number": "昭和30年公正取引委員会告示第3号",
+      "enacted_date": "1955-12-29"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S31_5"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "教科書業における特定の不公正な取引方法",
+      "law_number": "昭和31年公正取引委員会告示第5号",
+      "enacted_date": "1956-12-20"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S34_17"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "海運業における特定の不公正な取引方法",
+      "law_number": "昭和34年公正取引委員会告示第17号",
+      "enacted_date": "1959-11-11"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S37_5"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "懸賞による景品類の提供に関する事項の制限（昭和37年告示）",
+      "law_number": "昭和37年公正取引委員会告示第5号",
+      "enacted_date": "1962-07-30"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S39_14"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "新聞業における特定の不公正な取引方法（昭和39年指定）",
+      "law_number": "昭和39年公正取引委員会告示第14号",
+      "enacted_date": "1964-10-09"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S39_15"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "新聞業における景品類の提供に関する事項の制限（昭和39年告示）",
+      "law_number": "昭和39年公正取引委員会告示第15号",
+      "enacted_date": "1964-10-09"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S41_11"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "即席めん類業における景品類の提供に関する事項の制限",
+      "law_number": "昭和41年公正取引委員会告示第11号",
+      "enacted_date": "1966-03-25"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S42_17"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "事業者に対する景品類の提供に関する事項の制限",
+      "law_number": "昭和42年公正取引委員会告示第17号",
+      "enacted_date": "1967-05-20"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S44_18"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "雑誌業における懸賞による景品類の提供に関する事項の制限",
+      "law_number": "昭和44年公正取引委員会告示第18号",
+      "enacted_date": "1969-06-05"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S44_6"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "ルームクーラー業における景品類の提供に関する事項の制限",
+      "law_number": "昭和44年公正取引委員会告示第6号",
+      "enacted_date": "1969-02-14"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S44_8"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "カラーテレビ業における景品類の提供に関する事項の制限",
+      "law_number": "昭和44年公正取引委員会告示第8号",
+      "enacted_date": "1969-02-14"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S52_3"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "懸賞による景品類の提供に関する事項の制限",
+      "law_number": "昭和52年公正取引委員会告示第3号",
+      "enacted_date": "1977-03-01"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S52_4"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "雑誌業における景品類の提供に関する事項の制限",
+      "law_number": "昭和52年公正取引委員会告示第4号",
+      "enacted_date": "1977-03-01"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S52_5"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "一般消費者に対する景品類の提供に関する事項の制限",
+      "law_number": "昭和52年公正取引委員会告示第5号",
+      "enacted_date": "1977-03-01"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S55_13"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "消費者信用の融資費用に関する不当な表示",
+      "law_number": "昭和55年公正取引委員会告示第13号",
+      "enacted_date": "1980-04-12"
+    },
+    {
+      "law_key": [
+        "JFTC_NOTICE",
+        "S57_15"
+      ],
+      "instrument_kind": "jftc_notice",
+      "law_name": "不公正な取引方法（一般指定）",
+      "law_number": "昭和57年公正取引委員会告示第15号",
+      "enacted_date": "1982-06-18"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "H05_ACT_47"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "不正競争防止法",
+      "law_number": "平成5年法律第47号",
+      "enacted_date": "1993-05-19"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "H08_ACT_109"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "民事訴訟法",
+      "law_number": "平成8年法律第109号",
+      "enacted_date": "1996-06-26"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "H11_ACT_42"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "行政機関の保有する情報の公開に関する法律",
+      "law_number": "平成11年法律第42号",
+      "enacted_date": "1999-05-14"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "H17_JFTC_RULE_5"
+      ],
+      "instrument_kind": "jftc_rule",
+      "law_name": "公正取引委員会の審査に関する規則",
+      "law_number": "平成17年公正取引委員会規則第5号",
+      "enacted_date": "2005-10-19"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "M23_ACT_29"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "民事訴訟法（旧）",
+      "law_number": "明治23年法律第29号",
+      "enacted_date": "1890-04-21"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "M29_ACT_89"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "民法",
+      "law_number": "明治29年法律第89号",
+      "enacted_date": "1896-04-27"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "M40_ACT_45"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "刑法",
+      "law_number": "明治40年法律第45号",
+      "enacted_date": "1907-04-24"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S09_ACT_14"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "不正競争防止法（旧）",
+      "law_number": "昭和9年法律第14号",
+      "enacted_date": "1934-03-27"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S21_CONSTITUTION"
+      ],
+      "instrument_kind": "constitution",
+      "law_name": "日本国憲法",
+      "law_number": "昭和21年11月3日憲法",
+      "enacted_date": "1946-11-03"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S22_ACT_125"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "国家賠償法",
+      "law_number": "昭和22年法律第125号",
+      "enacted_date": "1947-10-27"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S22_ACT_138"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "私的独占の禁止及び公正取引の確保に関する法律の適用除外等に関する法律",
+      "law_number": "昭和22年法律第138号",
+      "enacted_date": "1947-11-20"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S22_ACT_5"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "内閣法",
+      "law_number": "昭和22年法律第5号",
+      "enacted_date": "1947-01-16"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S22_ACT_54"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "私的独占の禁止及び公正取引の確保に関する法律",
+      "law_number": "昭和22年法律第54号",
+      "enacted_date": "1947-04-14"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S22_ACT_67"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "地方自治法",
+      "law_number": "昭和22年法律第67号",
+      "enacted_date": "1947-04-17"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S23_ACT_120"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "国家行政組織法",
+      "law_number": "昭和23年法律第120号",
+      "enacted_date": "1948-07-10"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S23_ACT_191"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "事業者団体法",
+      "law_number": "昭和23年法律第191号",
+      "enacted_date": "1948-07-29"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S23_ACT_81"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "行政事件訴訟特例法",
+      "law_number": "昭和23年法律第81号",
+      "enacted_date": "1948-07-01"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S24_ACT_181"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "中小企業等協同組合法",
+      "law_number": "昭和24年法律第181号",
+      "enacted_date": "1949-06-01"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S26_ACT_183"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "道路運送法",
+      "law_number": "昭和26年法律第183号",
+      "enacted_date": "1951-06-01"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S28_ACT_114"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "と畜場法",
+      "law_number": "昭和28年法律第114号",
+      "enacted_date": "1953-08-01"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S28_JFTC_RULE_5"
+      ],
+      "instrument_kind": "jftc_rule",
+      "law_name": "公正取引委員会の審査及び審判に関する規則",
+      "law_number": "昭和28年公正取引委員会規則第5号",
+      "enacted_date": "1953-10-01"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S29_ACT_100"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "利息制限法",
+      "law_number": "昭和29年法律第100号",
+      "enacted_date": "1954-05-15"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S31_ACT_120"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "下請代金支払遅延等防止法",
+      "law_number": "昭和31年法律第120号",
+      "enacted_date": "1956-06-01"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S34_ACT_121"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "特許法",
+      "law_number": "昭和34年法律第121号",
+      "enacted_date": "1959-04-13"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S34_ACT_127"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "商標法",
+      "law_number": "昭和34年法律第127号",
+      "enacted_date": "1959-04-13"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S37_ACT_134"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "不当景品類及び不当表示防止法",
+      "law_number": "昭和37年法律第134号",
+      "enacted_date": "1962-05-15"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S37_ACT_139"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "行政事件訴訟法",
+      "law_number": "昭和37年法律第139号",
+      "enacted_date": "1962-05-16"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S37_ACT_160"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "行政不服審査法（旧）",
+      "law_number": "昭和37年法律第160号",
+      "enacted_date": "1962-09-15"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S45_ACT_19"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "柔道整復師法",
+      "law_number": "昭和45年法律第19号",
+      "enacted_date": "1970-04-14"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S51_ACT_57"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "特定商取引に関する法律（旧題名：訪問販売等に関する法律）",
+      "law_number": "昭和51年法律第57号",
+      "enacted_date": "1976-06-04"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S52_CO_317"
+      ],
+      "instrument_kind": "cabinet_order",
+      "law_name": "私的独占の禁止及び公正取引の確保に関する法律施行令",
+      "law_number": "昭和52年政令第317号",
+      "enacted_date": "1977-12-01"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S53_ACT_101"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "無限連鎖講の防止に関する法律",
+      "law_number": "昭和53年法律第101号",
+      "enacted_date": "1978-11-11"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S63_ACT_107"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "税制改革法",
+      "law_number": "昭和63年法律第107号",
+      "enacted_date": "1988-12-30"
+    },
+    {
+      "law_key": [
+        "JP_ENACTMENT",
+        "S63_ACT_108"
+      ],
+      "instrument_kind": "statute",
+      "law_name": "消費税法",
+      "law_number": "昭和63年法律第108号",
+      "enacted_date": "1988-12-30"
+    }
+  ]
+}
