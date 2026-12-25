@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "records": [
     {
-      "doc_id": "A101010S60J02000011Z",
+      "document_key": "A101010S60J02000011Z",
       "action": "exclude",
       "correction_reason": "test_record_excluded",
       "expected_before": {
@@ -12,7 +12,7 @@
       "evidence": "DC004/DC005にテスト値（事件名test01・適用法条111）が残存していることを確認済み（2026-12-21全件監査）。"
     },
     {
-      "doc_id": "H070217H06K07000103_",
+      "document_key": "H070217H06K07000103_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -26,7 +26,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事事件判決及び決定」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "H070217H06K07002414_",
+      "document_key": "H070217H06K07002414_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -40,7 +40,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事事件判決及び決定」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "H080927H06K08000025_",
+      "document_key": "H080927H06K08000025_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -54,7 +54,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事事件判決及び決定」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "H101010S60J02000011Z",
+      "document_key": "H101010S60J02000011Z",
       "action": "exclude",
       "correction_reason": "test_record_excluded",
       "expected_before": {
@@ -64,7 +64,7 @@
       "evidence": "DC004/DC005にテスト値（事件名test01・適用法条111）が残存していることを確認済み（2026-12-21全件監査）。"
     },
     {
-      "doc_id": "H120323H12K07000002_",
+      "document_key": "H120323H12K07000002_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -78,7 +78,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事訴訟判決」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "H210309H21G05000012_",
+      "document_key": "H210309H21G05000012_",
       "action": "correct",
       "correction_reason": "category_corrected_from_dc005",
       "expected_before": {
@@ -93,7 +93,7 @@
       "evidence": "DC004種別バッジは「審決」だが裁判所名(東京高等裁判所)があり、DC005 h3細区分が「決定」であることを確認済み。"
     },
     {
-      "doc_id": "H250225H24H03000956_",
+      "document_key": "H250225H24H03000956_",
       "action": "correct",
       "correction_reason": "category_corrected_from_dc005",
       "expected_before": {
@@ -108,7 +108,7 @@
       "evidence": "DC004種別バッジは「審決」だが裁判所名(東京地方裁判所)があり、DC005 h3細区分が「判決」であることを確認済み。"
     },
     {
-      "doc_id": "H260131H24G09000023_",
+      "document_key": "H260131H24G09000023_",
       "action": "correct",
       "correction_reason": "category_corrected_from_dc005",
       "expected_before": {
@@ -123,7 +123,7 @@
       "evidence": "DC004種別バッジは「審決」だが裁判所名(東京高等裁判所)があり、DC005 h3細区分が「判決」であることを確認済み。"
     },
     {
-      "doc_id": "R020326H30G01000256K",
+      "document_key": "R020326H30G01000256K",
       "action": "correct",
       "correction_reason": "category_corrected_from_dc005",
       "expected_before": {
@@ -138,7 +138,7 @@
       "evidence": "DC004種別バッジは「審決」だが裁判所名(東京地方裁判所民事第8部)があり、DC005 h3細区分が「判決」であることを確認済み。"
     },
     {
-      "doc_id": "R030121R02G02000122K",
+      "document_key": "R030121R02G02000122K",
       "action": "correct",
       "correction_reason": "category_corrected_from_dc005",
       "expected_before": {
@@ -153,7 +153,7 @@
       "evidence": "DC004種別バッジは「審決」だが裁判所名(東京高等裁判所第3特別部)があり、DC005 h3細区分が「判決」であることを確認済み。"
     },
     {
-      "doc_id": "R060531R03G09000011K",
+      "document_key": "R060531R03G09000011K",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -167,7 +167,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「判決」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "S261128S70X99000001_",
+      "document_key": "S261128S70X99000001_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -181,7 +181,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「審決違反等告発に関する裁判所の判決」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "S320301S32K02000089_",
+      "document_key": "S320301S32K02000089_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -195,7 +195,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「判決・決定」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "S450916S42K09001485_",
+      "document_key": "S450916S42K09001485_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -209,7 +209,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事訴訟判決」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "S470623S46K09000004_",
+      "document_key": "S470623S46K09000004_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -223,7 +223,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「独禁法関係民事訴訟判決」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "S490205S49G09000062_",
+      "document_key": "S490205S49G09000062_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {
@@ -237,7 +237,7 @@
       "evidence": "DC004裁判所名欄が空欄のため一次判定がunknownだが、DC004種別「判決」およびDC005 h3細区分「審決取消訴訟判決」により裁判所裁判であることを確認済み。"
     },
     {
-      "doc_id": "S600326S56K04000065_",
+      "document_key": "S600326S56K04000065_",
       "action": "correct",
       "correction_reason": "issuing_body_kind_confirmed_from_dc005",
       "expected_before": {

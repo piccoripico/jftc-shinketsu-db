@@ -146,10 +146,10 @@ class TestProvisionsParser(unittest.TestCase):
             pcorr.write_text(
                 json.dumps(
                     {
-                        "schema_version": 1,
+                        "schema_version": 2,
                         "records": [
                             {
-                                "doc_id": "R080625R08J03000001K",
+                                "document_key": "R080625R08J03000001K",
                                 "expected_applied_provisions_raw": "7条の2第1項",
                                 "correction_reason": "reference_identified_from_court_record",
                                 "citations": [
@@ -181,16 +181,16 @@ class TestProvisionsParser(unittest.TestCase):
             manifest = export_public_dataset(
                 parsed_db, pub_gz, exported_at_utc="2026-12-22T00:00:00Z", provision_corrections_path=pcorr
             )
-            self.assertEqual(manifest["schema_version"], 3)
+            self.assertEqual(manifest["schema_version"], 4)
             payload = json.loads(gzip.decompress(pub_gz.read_bytes()).decode("utf-8"))
-            self.assertEqual(payload["schema_version"], 3)
+            self.assertEqual(payload["schema_version"], 4)
             self.assertIn("law_catalog", payload)
             cat_keys = {tuple(x["law_key"]) for x in payload["law_catalog"]}
             self.assertIn(("JP_ENACTMENT", "S22_ACT_54"), cat_keys)
             self.assertIn(("JFTC_NOTICE", "S57_15"), cat_keys)
             self.assertEqual(payload["public_export_summary"]["provision_corrected_document_count"], 1)
 
-            by_id = {d["doc_id"]: d for d in payload["documents"]}
+            by_id = {d["document_key"]: d for d in payload["documents"]}
             c0 = by_id["R080625R08J03000001K"]["applied_provisions_citations"][0]
             self.assertEqual(c0["layer_1_cited_law"]["law_key"], ["JP_ENACTMENT", "S22_ACT_54"])
             self.assertEqual(c0["correction_reasons"], ["reference_identified_from_court_record"])

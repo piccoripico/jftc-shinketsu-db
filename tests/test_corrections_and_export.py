@@ -33,11 +33,11 @@ class TestCorrectionsAndCanonicalExport(unittest.TestCase):
         db.start_run(detail_rid, "detail_stage_b", "2026-12-22T06:43:04Z", "ua", 2.5, 4.0, "{}")
         detail_base = (FIXTURES / "synthetic_dc005_detail.html").read_bytes()
 
-        for doc_id in db.get_list_run_doc_ids(list_rid):
+        for document_key in db.get_list_run_document_keys(list_rid):
             payload = detail_base
-            if doc_id == "R020326H30G01000004K":
+            if document_key == "R020326H30G01000004K":
                 payload = detail_base.replace("<h3>審判審決</h3>".encode("utf-8"), "<h3>判決</h3>".encode("utf-8"), 1)
-            if mismatch_ah_body and doc_id == "H060728S59J01000001_":
+            if mismatch_ah_body and document_key == "H060728S59J01000001_":
                 payload = detail_base.replace(
                     "SYNTHETIC_PRIVATE_BODY_ONLY_MARKER".encode("utf-8"),
                     "DIFFERENT_BODY_MARKER".encode("utf-8"),
@@ -45,9 +45,9 @@ class TestCorrectionsAndCanonicalExport(unittest.TestCase):
                 )
             db.store_detail_fetch(
                 detail_rid,
-                doc_id,
-                f"https://snk.jftc.go.jp/DC005/{doc_id}",
-                f"https://snk.jftc.go.jp/DC005/{doc_id}",
+                document_key,
+                f"https://snk.jftc.go.jp/DC005/{document_key}",
+                f"https://snk.jftc.go.jp/DC005/{document_key}",
                 200,
                 False,
                 "2026-12-22T06:44:00Z",
@@ -72,24 +72,24 @@ class TestCorrectionsAndCanonicalExport(unittest.TestCase):
             corr_path.write_text(
                 json.dumps(
                     {
-                        "schema_version": 1,
+                        "schema_version": 2,
                         "records": [
                             {
-                                "doc_id": "A101010S60J02000011Z",
+                                "document_key": "A101010S60J02000011Z",
                                 "action": "exclude",
                                 "correction_reason": "test_record_excluded",
                                 "expected_before": {"case_title_raw": "test01", "applied_provisions_raw": "111"},
                                 "evidence": "test",
                             },
                             {
-                                "doc_id": "H101010S60J02000011Z",
+                                "document_key": "H101010S60J02000011Z",
                                 "action": "exclude",
                                 "correction_reason": "test_record_excluded",
                                 "expected_before": {"case_title_raw": "test01", "applied_provisions_raw": "111"},
                                 "evidence": "test",
                             },
                             {
-                                "doc_id": "R020326H30G01000004K",
+                                "document_key": "R020326H30G01000004K",
                                 "action": "correct",
                                 "correction_reason": "category_corrected_from_dc005",
                                 "expected_before": {
@@ -116,29 +116,38 @@ class TestCorrectionsAndCanonicalExport(unittest.TestCase):
                 parsed_db, pub_gz, exported_at_utc="2026-12-22T07:00:00Z", corrections_path=corr_path
             )
             # 10 source docs - 2 excluded test01 - 2 non-test exact A/H pairs = 6 canonical docs
-            self.assertEqual(manifest["schema_version"], 3)
+            self.assertEqual(manifest["schema_version"], 4)
             self.assertEqual(manifest["document_count"], 6)
             json_bytes = gzip.decompress(pub_gz.read_bytes())
             self.assertEqual(manifest["payload"]["json_sha256"], hashlib.sha256(json_bytes).hexdigest())
             self.assertEqual(manifest["payload"]["sha256"], hashlib.sha256(pub_gz.read_bytes()).hexdigest())
 
             payload = json.loads(json_bytes.decode("utf-8"))
-            self.assertEqual(payload["schema_version"], 3)
+            self.assertEqual(payload["schema_version"], 4)
             summary = payload["public_export_summary"]
             self.assertEqual(summary["source_document_count"], 10)
             self.assertEqual(summary["excluded_document_count"], 2)
             self.assertEqual(summary["merged_exact_ah_duplicate_count"], 2)
             self.assertEqual(summary["exported_document_count"], 6)
             self.assertEqual(summary["corrected_document_count"], 1)
+            self.assertEqual(
+                summary["documents_with_pdf_count"],
+                sum(1 for d in payload["documents"] if d["has_pdf"]),
+            )
+            self.assertEqual(summary["documents_with_detail_body_count"], 6)
             self.assertGreater(summary["law_catalog_count"], 0)
             self.assertGreater(summary["total_citation_count"], 0)
-            by_id = {d["doc_id"]: d for d in payload["documents"]}
-            self.assertNotIn("A101010S60J02000011Z", by_id)
-            self.assertNotIn("H101010S60J02000011Z", by_id)
-            self.assertNotIn("A060728S59J01000001_", by_id)
-            self.assertEqual(by_id["H060728S59J01000001_"]["alternate_doc_ids"], ["A060728S59J01000001_"])
 
-            fixed = by_id["R020326H30G01000004K"]
+            by_key = {d["document_key"]: d for d in payload["documents"]}
+            self.assertNotIn("A101010S60J02000011Z", by_key)
+            self.assertNotIn("H101010S60J02000011Z", by_key)
+            self.assertNotIn("A060728S59J01000001_", by_key)
+            self.assertEqual(by_key["H060728S59J01000001_"]["alternate_document_keys"], ["A060728S59J01000001_"])
+            self.assertTrue(by_key["R080625R08J03000001K"]["has_pdf"])
+            self.assertFalse(by_key["R050410R04G01000003_"]["has_pdf"])
+            self.assertTrue(by_key["R050410R04G01000003_"]["has_detail_body"])
+
+            fixed = by_key["R020326H30G01000004K"]
             self.assertEqual(fixed["category_raw"], "審決")
             self.assertEqual(fixed["category"], "判決")
             self.assertEqual(fixed["issuing_body_kind"], "court")
@@ -151,10 +160,10 @@ class TestCorrectionsAndCanonicalExport(unittest.TestCase):
             pub_gz = t / "out/jftc-shinketsu-public.json.gz"
             export_public_dataset(parsed_db, pub_gz, exported_at_utc="2026-12-22T07:00:00Z")
             payload = json.loads(gzip.decompress(pub_gz.read_bytes()).decode("utf-8"))
-            by_id = {d["doc_id"]: d for d in payload["documents"]}
-            self.assertIn("A060728S59J01000001_", by_id)
-            self.assertIn("H060728S59J01000001_", by_id)
-            self.assertEqual(by_id["H060728S59J01000001_"]["alternate_doc_ids"], [])
+            by_key = {d["document_key"]: d for d in payload["documents"]}
+            self.assertIn("A060728S59J01000001_", by_key)
+            self.assertIn("H060728S59J01000001_", by_key)
+            self.assertEqual(by_key["H060728S59J01000001_"]["alternate_document_keys"], [])
             # Only the other 2 pairs (test01 + 051006) are merged
             self.assertEqual(payload["public_export_summary"]["merged_exact_ah_duplicate_count"], 2)
 
@@ -167,10 +176,10 @@ class TestCorrectionsAndCanonicalExport(unittest.TestCase):
             unused_corr.write_text(
                 json.dumps(
                     {
-                        "schema_version": 1,
+                        "schema_version": 2,
                         "records": [
                             {
-                                "doc_id": "Z999999Z99Z99999999Z",
+                                "document_key": "Z999999Z99Z99999999Z",
                                 "action": "exclude",
                                 "correction_reason": "test_record_excluded",
                                 "expected_before": {"case_title_raw": "test01"},
@@ -188,10 +197,10 @@ class TestCorrectionsAndCanonicalExport(unittest.TestCase):
             bad_before.write_text(
                 json.dumps(
                     {
-                        "schema_version": 1,
+                        "schema_version": 2,
                         "records": [
                             {
-                                "doc_id": "R020326H30G01000004K",
+                                "document_key": "R020326H30G01000004K",
                                 "action": "correct",
                                 "correction_reason": "category_corrected_from_dc005",
                                 "expected_before": {"category_raw": "判決"},
@@ -205,6 +214,28 @@ class TestCorrectionsAndCanonicalExport(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 export_public_dataset(parsed_db, t / "out2/pub.json.gz", corrections_path=bad_before)
+
+            # Old schema_version 1 with doc_id must be rejected (no backward compatibility)
+            legacy_corr = t / "legacy_v1.json"
+            legacy_corr.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "records": [
+                            {
+                                "doc_id": "A101010S60J02000011Z",
+                                "action": "exclude",
+                                "correction_reason": "test_record_excluded",
+                                "expected_before": {"case_title_raw": "test01"},
+                                "evidence": "legacy",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                export_public_dataset(parsed_db, t / "out3/pub.json.gz", corrections_path=legacy_corr)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ from typing import Any, Optional
 from lxml import html
 
 from ._io_utils import connect_sqlite_readonly
+from .list_parser import DC005_URL_PREFIX, SNK_HOST_PREFIX, is_valid_document_key
 from .public_export import PUBLIC_DOCUMENT_KEYS, PUBLIC_SCHEMA_VERSION
 from .raw_db import RawArchiveDB
 
@@ -35,7 +36,7 @@ def _audit_stage_a(raw_conn: sqlite3.Connection, list_run_id: str) -> tuple[dict
         (list_run_id,),
     ).fetchone()
     row_stats = raw_conn.execute(
-        "SELECT COUNT(*), COUNT(DISTINCT doc_id) FROM search_index_rows WHERE run_id = ?",
+        "SELECT COUNT(*), COUNT(DISTINCT document_key) FROM search_index_rows WHERE run_id = ?",
         (list_run_id,),
     ).fetchone()
     fk_errors = len(raw_conn.execute("PRAGMA foreign_key_check").fetchall())
@@ -52,7 +53,7 @@ def _audit_stage_a(raw_conn: sqlite3.Connection, list_run_id: str) -> tuple[dict
             f"Stage A row count mismatch: sum_rows={sum_rows}, hits_range=({min_hits}, {max_hits})"
         )
     if row_cnt != distinct_docs:
-        issues.append(f"Stage A duplicate doc_id in list run: rows={row_cnt}, distinct={distinct_docs}")
+        issues.append(f"Stage A duplicate document_key in list run: rows={row_cnt}, distinct={distinct_docs}")
     if fk_errors != 0:
         issues.append(f"Raw DB foreign_key_check errors: {fk_errors}")
 
@@ -68,7 +69,7 @@ def _audit_stage_a(raw_conn: sqlite3.Connection, list_run_id: str) -> tuple[dict
             "min_total_hits_reported": int(min_hits) if min_hits is not None else None,
             "max_total_hits_reported": int(max_hits) if max_hits is not None else None,
             "index_row_count": int(row_cnt),
-            "distinct_doc_id_count": int(distinct_docs),
+            "distinct_document_key_count": int(distinct_docs),
             "raw_fk_errors": fk_errors,
         },
         issues,
@@ -81,10 +82,10 @@ def _audit_stage_b(
     detail_run_id: Optional[str],
 ) -> tuple[dict[str, Any], list[str]]:
     issues: list[str] = []
-    target_ids = {
+    target_keys = {
         str(r[0])
         for r in raw_conn.execute(
-            "SELECT DISTINCT doc_id FROM search_index_rows WHERE run_id = ?",
+            "SELECT DISTINCT document_key FROM search_index_rows WHERE run_id = ?",
             (list_run_id,),
         ).fetchall()
     }
@@ -100,7 +101,7 @@ def _audit_stage_b(
             ]
         fetch_rows = raw_conn.execute(
             """
-            SELECT doc_id, http_status, is_redirected_to_list
+            SELECT document_key, http_status, is_redirected_to_list
             FROM detail_fetches
             WHERE run_id = ?
             ORDER BY fetched_at_utc DESC, detail_fetch_id DESC
@@ -111,7 +112,7 @@ def _audit_stage_b(
     else:
         fetch_rows = raw_conn.execute(
             """
-            SELECT doc_id, http_status, is_redirected_to_list
+            SELECT document_key, http_status, is_redirected_to_list
             FROM detail_fetches
             ORDER BY fetched_at_utc DESC, detail_fetch_id DESC
             """
@@ -119,36 +120,36 @@ def _audit_stage_b(
         run_meta = {"run_id": None, "mode": "all_detail_fetches", "status": None, "notes": None}
 
     latest_by_doc: dict[str, tuple[int, int]] = {}
-    for doc_id, status, is_redir in fetch_rows:
-        d = str(doc_id)
-        if d in target_ids and d not in latest_by_doc:
-            latest_by_doc[d] = (int(status), int(is_redir))
+    for document_key, status, is_redir in fetch_rows:
+        k = str(document_key)
+        if k in target_keys and k not in latest_by_doc:
+            latest_by_doc[k] = (int(status), int(is_redir))
 
-    ok_docs = [d for d, (st, redir) in latest_by_doc.items() if st == 200 and redir == 0]
-    redirected_docs = sorted(d for d, (st, redir) in latest_by_doc.items() if st == 200 and redir == 1)
-    non_200_docs = sorted(d for d, (st, _redir) in latest_by_doc.items() if st != 200)
-    missing_docs = sorted(target_ids - set(latest_by_doc.keys()))
+    ok_docs = [k for k, (st, redir) in latest_by_doc.items() if st == 200 and redir == 0]
+    redirected_docs = sorted(k for k, (st, redir) in latest_by_doc.items() if st == 200 and redir == 1)
+    non_200_docs = sorted(k for k, (st, _redir) in latest_by_doc.items() if st != 200)
+    missing_docs = sorted(target_keys - set(latest_by_doc.keys()))
 
     if detail_run_id is not None:
         if run_meta["status"] != "completed":
             issues.append(f"Stage B status is not completed: {run_meta['status']}")
         if missing_docs:
-            issues.append(f"Stage B missing detail fetches: {len(missing_docs)} doc_ids")
+            issues.append(f"Stage B missing detail fetches: {len(missing_docs)} document_keys")
         if non_200_docs:
-            issues.append(f"Stage B non-200 detail fetches: {len(non_200_docs)} doc_ids")
+            issues.append(f"Stage B non-200 detail fetches: {len(non_200_docs)} document_keys")
 
     return (
         {
             **run_meta,
-            "target_doc_id_count": len(target_ids),
-            "fetched_doc_id_count": len(latest_by_doc),
+            "target_document_key_count": len(target_keys),
+            "fetched_document_key_count": len(latest_by_doc),
             "ok_detail_count": len(ok_docs),
             "redirected_to_list_count": len(redirected_docs),
-            "redirected_doc_ids_sample": redirected_docs[:20],
+            "redirected_document_keys_sample": redirected_docs[:20],
             "non_200_count": len(non_200_docs),
-            "non_200_doc_ids_sample": non_200_docs[:20],
-            "missing_doc_id_count": len(missing_docs),
-            "missing_doc_ids_sample": missing_docs[:20],
+            "non_200_document_keys_sample": non_200_docs[:20],
+            "missing_document_key_count": len(missing_docs),
+            "missing_document_keys_sample": missing_docs[:20],
         },
         issues,
     )
@@ -198,7 +199,7 @@ def _audit_parsed_db(parsed_conn: sqlite3.Connection) -> tuple[dict[str, Any], l
     }
     mismatch_reconciliation = [
         {
-            "doc_id": r[0],
+            "document_key": r[0],
             "category_raw": r[1],
             "issuing_body_raw": r[2],
             "case_number_raw": r[3],
@@ -207,12 +208,12 @@ def _audit_parsed_db(parsed_conn: sqlite3.Connection) -> tuple[dict[str, Any], l
         }
         for r in parsed_conn.execute(
             """
-            SELECT d.doc_id, d.category_raw, d.issuing_body_raw, d.case_number_raw,
+            SELECT d.document_key, d.category_raw, d.issuing_body_raw, d.case_number_raw,
                    d.disposition_date_iso, d.decision_subtype_raw
             FROM document_anomalies a
-            JOIN documents d ON a.doc_id = d.doc_id
+            JOIN documents d ON a.document_key = d.document_key
             WHERE a.anomaly_code = 'category_court_mismatch'
-            ORDER BY d.doc_id ASC
+            ORDER BY d.document_key ASC
             """
         ).fetchall()
     ]
@@ -236,8 +237,8 @@ def _audit_ah_pairs(parsed_conn: sqlite3.Connection) -> dict[str, Any]:
     pair_rows = parsed_conn.execute(
         """
         SELECT
-            a.doc_id,
-            h.doc_id,
+            a.document_key,
+            h.document_key,
             CASE WHEN a.case_title_raw = h.case_title_raw
                   AND COALESCE(a.case_number_raw, '') = COALESCE(h.case_number_raw, '')
                   AND COALESCE(a.disposition_date_raw, '') = COALESCE(h.disposition_date_raw, '')
@@ -250,14 +251,14 @@ def _audit_ah_pairs(parsed_conn: sqlite3.Connection) -> dict[str, Any]:
                  THEN 1 ELSE 0 END AS meta_match,
             ba.body_sha256,
             bh.body_sha256,
-            EXISTS(SELECT 1 FROM document_attachments x WHERE x.doc_id = a.doc_id) AS a_has_pdf,
-            EXISTS(SELECT 1 FROM document_attachments x WHERE x.doc_id = h.doc_id) AS h_has_pdf
+            EXISTS(SELECT 1 FROM document_attachments x WHERE x.document_key = a.document_key) AS a_has_pdf,
+            EXISTS(SELECT 1 FROM document_attachments x WHERE x.document_key = h.document_key) AS h_has_pdf
         FROM documents a
-        JOIN documents h ON substr(a.doc_id, 2) = substr(h.doc_id, 2)
-        LEFT JOIN document_detail_bodies ba ON ba.doc_id = a.doc_id
-        LEFT JOIN document_detail_bodies bh ON bh.doc_id = h.doc_id
-        WHERE substr(a.doc_id, 1, 1) = 'A' AND substr(h.doc_id, 1, 1) = 'H'
-        ORDER BY a.doc_id ASC
+        JOIN documents h ON substr(a.document_key, 2) = substr(h.document_key, 2)
+        LEFT JOIN document_detail_bodies ba ON ba.document_key = a.document_key
+        LEFT JOIN document_detail_bodies bh ON bh.document_key = h.document_key
+        WHERE substr(a.document_key, 1, 1) = 'A' AND substr(h.document_key, 1, 1) = 'H'
+        ORDER BY a.document_key ASC
         """
     ).fetchall()
 
@@ -269,7 +270,7 @@ def _audit_ah_pairs(parsed_conn: sqlite3.Connection) -> dict[str, Any]:
     body_mismatches: list[dict[str, Any]] = []
     one_side_missing_body: list[dict[str, Any]] = []
 
-    for a_id, h_id, m_match, sha_a, sha_h, a_pdf, h_pdf in pair_rows:
+    for a_key, h_key, m_match, sha_a, sha_h, a_pdf, h_pdf in pair_rows:
         meta_exact += int(m_match)
         a_has_pdf += int(a_pdf)
         h_has_pdf += int(h_pdf)
@@ -280,8 +281,8 @@ def _audit_ah_pairs(parsed_conn: sqlite3.Connection) -> dict[str, Any]:
             else:
                 body_mismatches.append(
                     {
-                        "a_doc_id": a_id,
-                        "h_doc_id": h_id,
+                        "a_document_key": a_key,
+                        "h_document_key": h_key,
                         "a_body_sha256": sha_a,
                         "h_body_sha256": sha_h,
                     }
@@ -289,8 +290,8 @@ def _audit_ah_pairs(parsed_conn: sqlite3.Connection) -> dict[str, Any]:
         elif sha_a is not None or sha_h is not None:
             one_side_missing_body.append(
                 {
-                    "a_doc_id": a_id,
-                    "h_doc_id": h_id,
+                    "a_document_key": a_key,
+                    "h_document_key": h_key,
                     "a_body_sha256": sha_a,
                     "h_body_sha256": sha_h,
                 }
@@ -298,18 +299,18 @@ def _audit_ah_pairs(parsed_conn: sqlite3.Connection) -> dict[str, Any]:
 
     a_only_rows = parsed_conn.execute(
         """
-        SELECT a.doc_id, a.disposition_date_iso, a.case_number_raw, a.case_title_raw,
+        SELECT a.document_key, a.disposition_date_iso, a.case_number_raw, a.case_title_raw,
                EXISTS(
                    SELECT 1 FROM documents h
-                   WHERE substr(h.doc_id, 1, 1) = 'H'
+                   WHERE substr(h.document_key, 1, 1) = 'H'
                      AND h.disposition_date_iso = a.disposition_date_iso
                      AND COALESCE(h.case_number_raw, '') = COALESCE(a.case_number_raw, '')
                      AND COALESCE(a.case_number_raw, '') != ''
                ) AS has_same_date_case_h
         FROM documents a
-        WHERE substr(a.doc_id, 1, 1) = 'A'
-          AND NOT EXISTS (SELECT 1 FROM documents h WHERE h.doc_id = 'H' || substr(a.doc_id, 2))
-        ORDER BY a.doc_id ASC
+        WHERE substr(a.document_key, 1, 1) = 'A'
+          AND NOT EXISTS (SELECT 1 FROM documents h WHERE h.document_key = 'H' || substr(a.document_key, 2))
+        ORDER BY a.document_key ASC
         """
     ).fetchall()
 
@@ -327,7 +328,7 @@ def _audit_ah_pairs(parsed_conn: sqlite3.Connection) -> dict[str, Any]:
         "a_only_count": len(a_only_rows),
         "a_only_records": [
             {
-                "doc_id": r[0],
+                "document_key": r[0],
                 "disposition_date_iso": r[1],
                 "case_number_raw": r[2],
                 "case_title_raw": r[3],
@@ -339,17 +340,17 @@ def _audit_ah_pairs(parsed_conn: sqlite3.Connection) -> dict[str, Any]:
 
 
 def _audit_dc005_dl_area(raw_db: RawArchiveDB, parsed_conn: sqlite3.Connection) -> dict[str, Any]:
-    att_rows = parsed_conn.execute("SELECT doc_id, url_raw FROM document_attachments").fetchall()
+    att_rows = parsed_conn.execute("SELECT document_key, url_raw FROM document_attachments").fetchall()
     att_by_doc: dict[str, set[str]] = {}
-    for doc_id, url in att_rows:
-        att_by_doc.setdefault(str(doc_id), set()).add(str(url).strip())
+    for document_key, url in att_rows:
+        att_by_doc.setdefault(str(document_key), set()).add(str(url).strip())
 
     detail_docs = parsed_conn.execute(
         """
-        SELECT doc_id, detail_payload_sha256
+        SELECT document_key, detail_payload_sha256
         FROM documents
         WHERE detail_payload_sha256 IS NOT NULL
-        ORDER BY doc_id ASC
+        ORDER BY document_key ASC
         """
     ).fetchall()
 
@@ -358,7 +359,7 @@ def _audit_dc005_dl_area(raw_db: RawArchiveDB, parsed_conn: sqlite3.Connection) 
     dc005_only_samples: list[dict[str, Any]] = []
     dc004_only_count = 0
 
-    for doc_id, payload_sha in detail_docs:
+    for document_key, payload_sha in detail_docs:
         checked += 1
         raw_bytes = raw_db.load_raw_payload(str(payload_sha))
         tree = html.fromstring(raw_bytes.decode("utf-8"))
@@ -369,11 +370,11 @@ def _audit_dc005_dl_area(raw_db: RawArchiveDB, parsed_conn: sqlite3.Connection) 
         }
         if dl_links:
             with_dl_links += 1
-        dc004_links = att_by_doc.get(str(doc_id), set())
+        dc004_links = att_by_doc.get(str(document_key), set())
         only_in_dc005 = sorted(dl_links - dc004_links)
         only_in_dc004 = sorted(dc004_links - dl_links)
         if only_in_dc005:
-            dc005_only_samples.append({"doc_id": str(doc_id), "urls": only_in_dc005})
+            dc005_only_samples.append({"document_key": str(document_key), "urls": only_in_dc005})
         if only_in_dc004:
             dc004_only_count += 1
 
@@ -400,7 +401,11 @@ def _audit_public_boundary(
     payload = json.loads(payload_text)
     pub_docs = payload.get("documents", [])
     summary = payload.get("public_export_summary") or {}
-    parsed_doc_count = int(parsed_conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0])
+    parsed_body_flags = {
+        str(r[0]): bool(r[1])
+        for r in parsed_conn.execute("SELECT document_key, has_detail_body FROM documents").fetchall()
+    }
+    parsed_doc_count = len(parsed_body_flags)
 
     # 1. Manifest verification
     manifest_ok = True
@@ -439,7 +444,8 @@ def _audit_public_boundary(
     merged_cnt = summary.get("merged_exact_ah_duplicate_count", 0)
     exp_cnt = summary.get("exported_document_count")
     summary_ok = (
-        src_cnt == parsed_doc_count
+        payload.get("schema_version") == PUBLIC_SCHEMA_VERSION
+        and src_cnt == parsed_doc_count
         and exp_cnt == len(pub_docs)
         and (src_cnt - excl_cnt - merged_cnt) == len(pub_docs)
     )
@@ -448,16 +454,102 @@ def _audit_public_boundary(
             f"Public export summary mismatch: parsed={parsed_doc_count}, summary={summary}, actual_docs={len(pub_docs)}"
         )
 
-    # 3. Strict field allowlist across 100% of exported documents
+    # 3. Strict field allowlist + identifier/URL/observability flag verification across 100% of documents
     unexpected_keys: set[str] = set()
     missing_keys: set[str] = set()
     has_body_key = False
+    identifier_and_url_ok = True
+    observability_flags_ok = True
+    seen_primary_keys: set[str] = set()
+    seen_alt_keys: set[str] = set()
+    actual_with_pdf = 0
+    actual_with_detail_body = 0
+
     for d in pub_docs:
         dkeys = set(d.keys())
         if "body_text_raw" in dkeys:
             has_body_key = True
         unexpected_keys.update(dkeys - PUBLIC_DOCUMENT_KEYS)
         missing_keys.update(PUBLIC_DOCUMENT_KEYS - dkeys)
+
+        dk = d.get("document_key")
+        if not isinstance(dk, str) or not is_valid_document_key(dk):
+            identifier_and_url_ok = False
+            issues.append(f"Invalid document_key in public JSON: {dk!r}")
+        else:
+            if dk in seen_primary_keys:
+                identifier_and_url_ok = False
+                issues.append(f"Duplicate document_key in public JSON: {dk!r}")
+            seen_primary_keys.add(dk)
+
+            expected_url = f"{DC005_URL_PREFIX}{dk}"
+            if d.get("detail_url") != expected_url:
+                identifier_and_url_ok = False
+                issues.append(
+                    f"detail_url mismatch for {dk}: expected={expected_url!r}, actual={d.get('detail_url')!r}"
+                )
+
+        alts = d.get("alternate_document_keys")
+        if not isinstance(alts, list):
+            identifier_and_url_ok = False
+            issues.append(f"{dk}: alternate_document_keys is not a list")
+        else:
+            for ak in alts:
+                if not isinstance(ak, str) or not is_valid_document_key(ak):
+                    identifier_and_url_ok = False
+                    issues.append(f"{dk}: invalid alternate_document_key={ak!r}")
+                elif ak in seen_alt_keys:
+                    identifier_and_url_ok = False
+                    issues.append(f"Duplicate alternate_document_key={ak!r}")
+                else:
+                    seen_alt_keys.add(ak)
+
+        atts = d.get("attachments")
+        if not isinstance(atts, list):
+            identifier_and_url_ok = False
+            observability_flags_ok = False
+            issues.append(f"{dk}: attachments is not a list")
+        else:
+            for att in atts:
+                aurl = att.get("url") if isinstance(att, dict) else None
+                if not isinstance(aurl, str) or not aurl.startswith(SNK_HOST_PREFIX):
+                    identifier_and_url_ok = False
+                    issues.append(f"{dk}: invalid attachment URL={aurl!r}")
+
+            has_pdf = d.get("has_pdf")
+            if type(has_pdf) is not bool or has_pdf != (len(atts) > 0):
+                observability_flags_ok = False
+                issues.append(f"{dk}: has_pdf={has_pdf!r} inconsistent with attachments count={len(atts)}")
+            elif has_pdf:
+                actual_with_pdf += 1
+
+        has_detail_body = d.get("has_detail_body")
+        if type(has_detail_body) is not bool:
+            observability_flags_ok = False
+            issues.append(f"{dk}: has_detail_body is not bool: {has_detail_body!r}")
+        else:
+            if isinstance(dk, str) and dk in parsed_body_flags and has_detail_body != parsed_body_flags[dk]:
+                observability_flags_ok = False
+                issues.append(
+                    f"{dk}: has_detail_body={has_detail_body!r} mismatches parsed DB={parsed_body_flags[dk]!r}"
+                )
+            if has_detail_body:
+                actual_with_detail_body += 1
+
+    overlap_keys = seen_primary_keys & seen_alt_keys
+    if overlap_keys:
+        identifier_and_url_ok = False
+        issues.append(f"document_key overlaps with alternate_document_keys: {sorted(overlap_keys)[:10]}")
+
+    if (
+        summary.get("documents_with_pdf_count") != actual_with_pdf
+        or summary.get("documents_with_detail_body_count") != actual_with_detail_body
+    ):
+        observability_flags_ok = False
+        issues.append(
+            f"Observability summary count mismatch: summary=({summary.get('documents_with_pdf_count')}, "
+            f"{summary.get('documents_with_detail_body_count')}), actual=({actual_with_pdf}, {actual_with_detail_body})"
+        )
 
     if has_body_key:
         issues.append("Public JSON contains forbidden 'body_text_raw' field")
@@ -496,7 +588,7 @@ def _audit_public_boundary(
         cits = d.get("applied_provisions_citations")
         if not isinstance(cits, list):
             law_catalog_ok = False
-            issues.append(f"doc_id={d.get('doc_id')}: applied_provisions_citations is not a list")
+            issues.append(f"document_key={d.get('document_key')}: applied_provisions_citations is not a list")
             continue
         for cit in cits:
             actual_total_cits += 1
@@ -506,7 +598,7 @@ def _audit_public_boundary(
                 if len(unresolved_law_samples) < 30:
                     unresolved_law_samples.append(
                         {
-                            "doc_id": d.get("doc_id"),
+                            "document_key": d.get("document_key"),
                             "applied_provisions_raw": d.get("applied_provisions_raw"),
                             "citation_text": (cit.get("layer_1_cited_law") or {}).get("citation_text"),
                         }
@@ -521,7 +613,7 @@ def _audit_public_boundary(
                 if len(unstructured_prov_samples) < 30:
                     unstructured_prov_samples.append(
                         {
-                            "doc_id": d.get("doc_id"),
+                            "document_key": d.get("document_key"),
                             "applied_provisions_raw": d.get("applied_provisions_raw"),
                             "unstructured_raw": l3["unstructured"].get("raw"),
                         }
@@ -545,34 +637,36 @@ def _audit_public_boundary(
     # 4. Sampled DC005 body text non-leakage check
     body_rows = parsed_conn.execute(
         """
-        SELECT b.doc_id, b.body_text_raw,
+        SELECT b.document_key, b.body_text_raw,
                COALESCE(d.disposition_summary_raw, '') || COALESCE(d.case_summary_raw, '') || COALESCE(d.related_remarks_raw, '')
         FROM document_detail_bodies b
-        JOIN documents d ON d.doc_id = b.doc_id
+        JOIN documents d ON d.document_key = b.document_key
         WHERE length(b.body_text_raw) >= 120
-        ORDER BY b.doc_id ASC
+        ORDER BY b.document_key ASC
         LIMIT 20
         """
     ).fetchall()
 
-    leaked_body_doc_ids: list[str] = []
-    for doc_id, body_text, summaries in body_rows:
+    leaked_body_keys: list[str] = []
+    for document_key, body_text, summaries in body_rows:
         mid = len(body_text) // 2
         probe = body_text[mid : mid + 40].strip()
         if len(probe) >= 20 and probe not in summaries and probe in payload_text:
-            leaked_body_doc_ids.append(str(doc_id))
+            leaked_body_keys.append(str(document_key))
 
-    if leaked_body_doc_ids:
-        issues.append(f"Public JSON leaked DC005 body snippets for: {leaked_body_doc_ids[:5]}")
+    if leaked_body_keys:
+        issues.append(f"Public JSON leaked DC005 body snippets for: {leaked_body_keys[:5]}")
 
     passed = (
         manifest_ok
         and summary_ok
+        and identifier_and_url_ok
+        and observability_flags_ok
         and law_catalog_ok
         and (not has_body_key)
         and (not unexpected_keys)
         and (not missing_keys)
-        and (not leaked_body_doc_ids)
+        and (not leaked_body_keys)
     )
     return (
         {
@@ -580,6 +674,8 @@ def _audit_public_boundary(
             "passed": passed,
             "manifest_verified": manifest_ok,
             "summary_verified": summary_ok,
+            "identifier_and_url_verified": identifier_and_url_ok,
+            "observability_flags_verified": observability_flags_ok,
             "law_catalog_verified": law_catalog_ok,
             "unresolved_law_samples": unresolved_law_samples,
             "unstructured_provision_samples": unstructured_prov_samples,
@@ -589,7 +685,7 @@ def _audit_public_boundary(
             "has_forbidden_body_key": has_body_key,
             "unexpected_keys": sorted(unexpected_keys),
             "missing_keys": sorted(missing_keys),
-            "leaked_body_sample_doc_ids": leaked_body_doc_ids,
+            "leaked_body_sample_document_keys": leaked_body_keys,
         },
         issues,
     )

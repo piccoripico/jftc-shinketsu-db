@@ -1,4 +1,4 @@
-"""CLI: Compare two list crawl runs for quarterly update auditing."""
+"""CLI: Compare two list crawl runs for update auditing."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def main() -> None:
     write_diff_reports(diff, args.output_dir)
     print(
         f"Diff prev={diff.prev_doc_count} curr={diff.curr_doc_count} "
-        f"added={len(diff.added_doc_ids)} removed={len(diff.removed_doc_ids)} changed={len(diff.changed_doc_ids)}"
+        f"added={len(diff.added_document_keys)} removed={len(diff.removed_document_keys)} changed={len(diff.changed_document_keys)}"
     )
 
 

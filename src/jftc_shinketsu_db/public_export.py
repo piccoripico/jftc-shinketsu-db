@@ -17,14 +17,15 @@ from .corrections import (
     load_record_corrections,
     verify_expected_before,
 )
+from .list_parser import DC005_URL_PREFIX, SNK_HOST_PREFIX, is_valid_document_key
 from .provisions_parser import load_instrument_catalog, parse_applied_provisions
 
-PUBLIC_SCHEMA_VERSION = 3
+PUBLIC_SCHEMA_VERSION = 4
 PUBLIC_SOURCE_LICENSE_NOTE = "公共データ利用規約（第1.0版）（PDL 1.0）準拠・出典および加工表示付き"
 PUBLIC_DOCUMENT_KEYS = frozenset(
     {
-        "doc_id",
-        "alternate_doc_ids",
+        "document_key",
+        "alternate_document_keys",
         "status",
         "detail_url",
         "case_title_raw",
@@ -42,6 +43,8 @@ PUBLIC_DOCUMENT_KEYS = frozenset(
         "case_summary_raw",
         "related_remarks_raw",
         "attachments",
+        "has_pdf",
+        "has_detail_body",
         "correction_reasons",
     }
 )
@@ -96,26 +99,29 @@ def export_public_dataset(
     try:
         att_rows = conn.execute(
             """
-            SELECT doc_id, attachment_kind, url_raw, size_text_raw
+            SELECT document_key, attachment_kind, url_raw, size_text_raw
             FROM document_attachments
-            ORDER BY doc_id ASC, attachment_ordinal ASC
+            ORDER BY document_key ASC, attachment_ordinal ASC
             """
         ).fetchall()
         att_by_doc: dict[str, list[dict[str, Optional[str]]]] = {}
-        for doc_id, kind, url, size_txt in att_rows:
-            att_by_doc.setdefault(str(doc_id), []).append(
+        for document_key, kind, url, size_txt in att_rows:
+            url_str = str(url)
+            if not url_str.startswith(SNK_HOST_PREFIX):
+                raise ValueError(f"Unexpected attachment URL host for {document_key}: {url_str!r}")
+            att_by_doc.setdefault(str(document_key), []).append(
                 {
                     "attachment_kind": str(kind),
-                    "url": str(url),
+                    "url": url_str,
                     "size_text_raw": size_txt,
                 }
             )
 
-        # Read ONLY public columns + body_sha256 hash (NEVER body_text_raw)
+        # Read ONLY public columns + has_detail_body + body_sha256 hash (NEVER body_text_raw)
         doc_rows = conn.execute(
             """
             SELECT
-                d.doc_id,
+                d.document_key,
                 d.status,
                 d.detail_url,
                 d.case_title_raw,
@@ -130,10 +136,11 @@ def export_public_dataset(
                 d.disposition_summary_raw,
                 d.case_summary_raw,
                 d.related_remarks_raw,
+                d.has_detail_body,
                 b.body_sha256
             FROM documents d
-            LEFT JOIN document_detail_bodies b ON b.doc_id = d.doc_id
-            ORDER BY d.doc_id ASC
+            LEFT JOIN document_detail_bodies b ON b.document_key = d.document_key
+            ORDER BY d.document_key ASC
             """
         ).fetchall()
     finally:
@@ -141,11 +148,20 @@ def export_public_dataset(
 
     source_records: dict[str, dict[str, Any]] = {}
     for r in doc_rows:
-        doc_id = str(r[0])
-        source_records[doc_id] = {
-            "doc_id": doc_id,
+        document_key = str(r[0])
+        if not is_valid_document_key(document_key):
+            raise ValueError(f"Invalid document_key in parsed DB: {document_key!r}")
+        detail_url = str(r[2])
+        expected_url = f"{DC005_URL_PREFIX}{document_key}"
+        if detail_url != expected_url:
+            raise ValueError(
+                f"detail_url mismatch for document_key={document_key}: "
+                f"expected={expected_url!r}, actual={detail_url!r}"
+            )
+        source_records[document_key] = {
+            "document_key": document_key,
             "status": r[1],
-            "detail_url": r[2],
+            "detail_url": detail_url,
             "case_title_raw": r[3],
             "category_raw": r[4],
             "decision_subtype_raw": r[5],
@@ -158,54 +174,57 @@ def export_public_dataset(
             "disposition_summary_raw": r[12],
             "case_summary_raw": r[13],
             "related_remarks_raw": r[14],
-            "attachments": att_by_doc.get(doc_id, []),
-            "_body_sha256": r[15],
+            "attachments": att_by_doc.get(document_key, []),
+            "has_detail_body": bool(r[15]),
+            "_body_sha256": r[16],
         }
 
-    missing_rule_ids = sorted(doc_id for doc_id in rules if doc_id not in source_records)
-    if missing_rule_ids:
-        raise ValueError(f"Unused correction rules (doc_ids not found in parsed DB): {missing_rule_ids}")
+    missing_rule_keys = sorted(k for k in rules if k not in source_records)
+    if missing_rule_keys:
+        raise ValueError(f"Unused correction rules (document_keys not found in parsed DB): {missing_rule_keys}")
 
     # Step 1: Apply explicit exclusions
-    excluded_ids: set[str] = set()
+    excluded_keys: set[str] = set()
     used_rules: set[str] = set()
-    for doc_id, rule in sorted(rules.items()):
+    for document_key, rule in sorted(rules.items()):
         if rule.action == "exclude":
-            verify_expected_before(rule, source_records[doc_id])
-            excluded_ids.add(doc_id)
-            used_rules.add(doc_id)
+            verify_expected_before(rule, source_records[document_key])
+            excluded_keys.add(document_key)
+            used_rules.add(document_key)
 
-    remaining = {d: rec for d, rec in source_records.items() if d not in excluded_ids}
+    remaining = {k: rec for k, rec in source_records.items() if k not in excluded_keys}
 
     # Step 2: Merge exact-match A/H duplicate pairs into canonical H record
-    merged_a_ids: set[str] = set()
+    merged_a_keys: set[str] = set()
     alternates_by_h: dict[str, list[str]] = {}
-    for doc_id in sorted(remaining.keys()):
-        if len(doc_id) >= 2 and doc_id[0] == "A":
-            h_id = "H" + doc_id[1:]
-            if h_id in remaining and _is_exact_ah_duplicate(remaining[doc_id], remaining[h_id]):
-                merged_a_ids.add(doc_id)
-                alternates_by_h.setdefault(h_id, []).append(doc_id)
+    for document_key in sorted(remaining.keys()):
+        if len(document_key) >= 2 and document_key[0] == "A":
+            h_key = "H" + document_key[1:]
+            if h_key in remaining and _is_exact_ah_duplicate(remaining[document_key], remaining[h_key]):
+                merged_a_keys.add(document_key)
+                alternates_by_h.setdefault(h_key, []).append(document_key)
 
     # Step 3: Build canonical document list, parse citations, apply record & provision corrections
     documents: list[dict[str, Any]] = []
     corrected_count = 0
     provision_corrected_count = 0
+    documents_with_pdf_count = 0
+    documents_with_detail_body_count = 0
     used_prov_rules: set[str] = set()
     referenced_law_keys: set[tuple[str, str]] = set()
     total_citations = 0
     unresolved_law_citations = 0
     unstructured_provision_citations = 0
 
-    for doc_id in sorted(remaining.keys()):
-        if doc_id in merged_a_ids:
+    for document_key in sorted(remaining.keys()):
+        if document_key in merged_a_keys:
             continue
-        rec = remaining[doc_id]
+        rec = remaining[document_key]
         eff_category = rec["category_raw"]
         eff_issuing_kind = rec["issuing_body_kind"]
         reasons: list[str] = []
 
-        rule = rules.get(doc_id)
+        rule = rules.get(document_key)
         if rule is not None and rule.action == "correct":
             verify_expected_before(rule, rec)
             if "category" in rule.corrected:
@@ -213,13 +232,13 @@ def export_public_dataset(
             if "issuing_body_kind" in rule.corrected:
                 eff_issuing_kind = rule.corrected["issuing_body_kind"]
             reasons.append(rule.correction_reason)
-            used_rules.add(doc_id)
+            used_rules.add(document_key)
             corrected_count += 1
 
-        p_rule = prov_rules.get(doc_id)
+        p_rule = prov_rules.get(document_key)
         if p_rule is not None:
             citations = apply_provision_correction(p_rule, rec["applied_provisions_raw"])
-            used_prov_rules.add(doc_id)
+            used_prov_rules.add(document_key)
             provision_corrected_count += 1
         else:
             citations = parse_applied_provisions(
@@ -235,16 +254,23 @@ def export_public_dataset(
             else:
                 k_tuple = (lk[0], lk[1])
                 if k_tuple not in instrument_catalog:
-                    raise ValueError(f"Citation in {doc_id} references unknown law_key={lk!r}")
+                    raise ValueError(f"Citation in {document_key} references unknown law_key={lk!r}")
                 referenced_law_keys.add(k_tuple)
             l3 = cit.get("layer_3_provision")
             if isinstance(l3, dict) and "unstructured" in l3:
                 unstructured_provision_citations += 1
 
+        has_pdf = len(rec["attachments"]) > 0
+        has_detail_body = bool(rec["has_detail_body"])
+        if has_pdf:
+            documents_with_pdf_count += 1
+        if has_detail_body:
+            documents_with_detail_body_count += 1
+
         documents.append(
             {
-                "doc_id": rec["doc_id"],
-                "alternate_doc_ids": sorted(alternates_by_h.get(doc_id, [])),
+                "document_key": rec["document_key"],
+                "alternate_document_keys": sorted(alternates_by_h.get(document_key, [])),
                 "status": rec["status"],
                 "detail_url": rec["detail_url"],
                 "case_title_raw": rec["case_title_raw"],
@@ -262,17 +288,19 @@ def export_public_dataset(
                 "case_summary_raw": rec["case_summary_raw"],
                 "related_remarks_raw": rec["related_remarks_raw"],
                 "attachments": rec["attachments"],
+                "has_pdf": has_pdf,
+                "has_detail_body": has_detail_body,
                 "correction_reasons": sorted(set(reasons)),
             }
         )
 
     unused_rules = sorted(set(rules.keys()) - used_rules)
     if unused_rules:
-        raise ValueError(f"Unused correction rules (targeted doc_ids merged/unapplied): {unused_rules}")
+        raise ValueError(f"Unused correction rules (targeted document_keys merged/unapplied): {unused_rules}")
     unused_prov_rules = sorted(set(prov_rules.keys()) - used_prov_rules)
     if unused_prov_rules:
         raise ValueError(
-            f"Unused provision correction rules (doc_ids absent or excluded/merged): {unused_prov_rules}"
+            f"Unused provision correction rules (document_keys absent or excluded/merged): {unused_prov_rules}"
         )
 
     law_catalog = [instrument_catalog[k] for k in sorted(referenced_law_keys)]
@@ -289,11 +317,13 @@ def export_public_dataset(
         },
         "public_export_summary": {
             "source_document_count": len(source_records),
-            "excluded_document_count": len(excluded_ids),
-            "merged_exact_ah_duplicate_count": len(merged_a_ids),
+            "excluded_document_count": len(excluded_keys),
+            "merged_exact_ah_duplicate_count": len(merged_a_keys),
             "exported_document_count": len(documents),
             "corrected_document_count": corrected_count,
             "provision_corrected_document_count": provision_corrected_count,
+            "documents_with_pdf_count": documents_with_pdf_count,
+            "documents_with_detail_body_count": documents_with_detail_body_count,
             "law_catalog_count": len(law_catalog),
             "total_citation_count": total_citations,
             "unresolved_law_citation_count": unresolved_law_citations,

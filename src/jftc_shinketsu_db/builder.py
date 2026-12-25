@@ -18,7 +18,7 @@ from .raw_db import RawArchiveDB
 
 _PARSED_SCHEMA_PATH = Path(__file__).resolve().parents[2] / "sql" / "snk_parsed_schema.sql"
 _SELECTED_COLUMNS = [
-    "doc_id",
+    "document_key",
     "status",
     "list_run_id",
     "list_query_key",
@@ -57,7 +57,7 @@ def generate_selected_csv(
         rows = raw_db.conn.execute(
             """
             SELECT
-                r.doc_id,
+                r.document_key,
                 r.run_id,
                 r.query_key,
                 r.page_no,
@@ -69,7 +69,7 @@ def generate_selected_csv(
              AND r.query_key = p.query_key
              AND r.page_no = p.page_no
             WHERE r.run_id = ?
-            ORDER BY r.doc_id ASC, r.query_key ASC, r.page_no ASC, r.row_position ASC
+            ORDER BY r.document_key ASC, r.query_key ASC, r.page_no ASC, r.row_position ASC
             """,
             (list_run_id,),
         ).fetchall()
@@ -77,44 +77,44 @@ def generate_selected_csv(
             raise ValueError(f"No search_index_rows found for completed list_run_id={list_run_id!r}")
 
         chosen_list: dict[str, tuple[str, str, int, int, str]] = {}
-        for doc_id, run_id, qkey, page_no, row_pos, payload_sha in rows:
-            if doc_id not in chosen_list:
-                chosen_list[doc_id] = (run_id, qkey, int(page_no), int(row_pos), payload_sha)
+        for document_key, run_id, qkey, page_no, row_pos, payload_sha in rows:
+            if document_key not in chosen_list:
+                chosen_list[document_key] = (run_id, qkey, int(page_no), int(row_pos), payload_sha)
 
         if detail_run_id is not None:
             detail_rows = raw_db.conn.execute(
                 """
-                SELECT doc_id, detail_fetch_id, payload_sha256
+                SELECT document_key, detail_fetch_id, payload_sha256
                 FROM detail_fetches
                 WHERE run_id = ? AND http_status = 200 AND is_redirected_to_list = 0
-                ORDER BY doc_id ASC, fetched_at_utc DESC, detail_fetch_id DESC
+                ORDER BY document_key ASC, fetched_at_utc DESC, detail_fetch_id DESC
                 """,
                 (detail_run_id,),
             ).fetchall()
         else:
             detail_rows = raw_db.conn.execute(
                 """
-                SELECT doc_id, detail_fetch_id, payload_sha256
+                SELECT document_key, detail_fetch_id, payload_sha256
                 FROM detail_fetches
                 WHERE http_status = 200 AND is_redirected_to_list = 0
-                ORDER BY doc_id ASC, fetched_at_utc DESC, detail_fetch_id DESC
+                ORDER BY document_key ASC, fetched_at_utc DESC, detail_fetch_id DESC
                 """
             ).fetchall()
 
         latest_detail: dict[str, tuple[int, str]] = {}
-        for doc_id, fetch_id, d_sha in detail_rows:
-            if doc_id not in latest_detail:
-                latest_detail[doc_id] = (int(fetch_id), d_sha)
+        for document_key, fetch_id, d_sha in detail_rows:
+            if document_key not in latest_detail:
+                latest_detail[document_key] = (int(fetch_id), d_sha)
 
         buf = io.StringIO()
         writer = csv.DictWriter(buf, fieldnames=_SELECTED_COLUMNS, lineterminator="\n")
         writer.writeheader()
-        for doc_id in sorted(chosen_list.keys()):
-            run_id, qkey, page_no, row_pos, list_sha = chosen_list[doc_id]
-            det = latest_detail.get(doc_id)
+        for document_key in sorted(chosen_list.keys()):
+            run_id, qkey, page_no, row_pos, list_sha = chosen_list[document_key]
+            det = latest_detail.get(document_key)
             writer.writerow(
                 {
-                    "doc_id": doc_id,
+                    "document_key": document_key,
                     "status": "active",
                     "list_run_id": run_id,
                     "list_query_key": qkey,
@@ -135,18 +135,18 @@ def generate_selected_csv(
 def _detect_and_store_anomalies(conn: sqlite3.Connection) -> None:
     rows = conn.execute(
         """
-        SELECT doc_id, case_title_raw, category_raw, issuing_body_raw, issuing_body_kind,
+        SELECT document_key, case_title_raw, category_raw, issuing_body_raw, issuing_body_kind,
                disposition_date_raw, disposition_date_iso, applied_provisions_raw
         FROM documents
-        ORDER BY doc_id ASC
+        ORDER BY document_key ASC
         """
     ).fetchall()
 
-    doc_ids = {r[0] for r in rows}
+    document_keys = {r[0] for r in rows}
     anomalies: list[tuple[str, str, str]] = []
 
     for (
-        doc_id,
+        document_key,
         title,
         category,
         issuing_body,
@@ -157,39 +157,39 @@ def _detect_and_store_anomalies(conn: sqlite3.Connection) -> None:
     ) in rows:
         if title.lower().startswith("test") or (provisions_raw or "").strip() == "111":
             anomalies.append(
-                (doc_id, "suspected_test_data", f"title={title!r}, provisions={provisions_raw!r}")
+                (document_key, "suspected_test_data", f"title={title!r}, provisions={provisions_raw!r}")
             )
 
-        if len(doc_id) >= 2 and doc_id[0] in ("A", "H"):
-            counterpart = ("H" if doc_id[0] == "A" else "A") + doc_id[1:]
-            if counterpart in doc_ids:
+        if len(document_key) >= 2 and document_key[0] in ("A", "H"):
+            counterpart = ("H" if document_key[0] == "A" else "A") + document_key[1:]
+            if counterpart in document_keys:
                 anomalies.append(
-                    (doc_id, "duplicate_a_h_pair", f"counterpart={counterpart}")
+                    (document_key, "duplicate_a_h_pair", f"counterpart={counterpart}")
                 )
 
         if issuing_kind == "court" and category in _JFTC_ONLY_CATEGORIES:
             anomalies.append(
-                (doc_id, "category_court_mismatch", f"category={category!r}, issuing_body={issuing_body!r}")
+                (document_key, "category_court_mismatch", f"category={category!r}, issuing_body={issuing_body!r}")
             )
         elif category == "判決" and not issuing_body:
             anomalies.append(
-                (doc_id, "category_court_mismatch", "category='判決' with empty issuing_body_raw")
+                (document_key, "category_court_mismatch", "category='判決' with empty issuing_body_raw")
             )
 
         if date_raw and date_raw.strip() and date_iso is None:
             anomalies.append(
-                (doc_id, "unparseable_disposition_date", f"disposition_date_raw={date_raw!r}")
+                (document_key, "unparseable_disposition_date", f"disposition_date_raw={date_raw!r}")
             )
 
     conn.executemany(
-        "INSERT INTO document_anomalies (doc_id, anomaly_code, detail_text) VALUES (?, ?, ?)",
+        "INSERT INTO document_anomalies (document_key, anomaly_code, detail_text) VALUES (?, ?, ?)",
         anomalies,
     )
 
 
 def _insert_document_records(
     out_conn: sqlite3.Connection,
-    doc_id: str,
+    document_key: str,
     status: str,
     list_run_id: str,
     list_sha: str,
@@ -203,7 +203,7 @@ def _insert_document_records(
     out_conn.execute(
         """
         INSERT INTO documents (
-            doc_id, status, detail_url, list_run_id, list_payload_sha256, list_fetched_at_utc,
+            document_key, status, detail_url, list_run_id, list_payload_sha256, list_fetched_at_utc,
             detail_payload_sha256, detail_fetched_at_utc,
             case_title_raw, category_raw, category_css_class, decision_subtype_raw,
             issuing_body_kind, issuing_body_raw, case_number_raw,
@@ -212,7 +212,7 @@ def _insert_document_records(
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
-            doc_id,
+            document_key,
             status,
             list_row.detail_url_raw,
             list_run_id,
@@ -240,28 +240,28 @@ def _insert_document_records(
     for ord_i, (label, val) in enumerate(list_row.dl_fields, start=1):
         out_conn.execute(
             "INSERT INTO document_raw_fields VALUES (?, 'DC004_dl', ?, ?, ?)",
-            (doc_id, ord_i, label, val),
+            (document_key, ord_i, label, val),
         )
     for ord_i, (label, val) in enumerate(list_row.ac_fields, start=1):
         out_conn.execute(
             "INSERT INTO document_raw_fields VALUES (?, 'DC004_ac_in', ?, ?, ?)",
-            (doc_id, ord_i, label, val),
+            (document_key, ord_i, label, val),
         )
     for ord_i, att in enumerate(list_row.attachments, start=1):
         out_conn.execute(
             "INSERT INTO document_attachments VALUES (?, ?, ?, ?, ?)",
-            (doc_id, ord_i, att.attachment_kind, att.url_raw, att.size_text_raw),
+            (document_key, ord_i, att.attachment_kind, att.url_raw, att.size_text_raw),
         )
     if parsed_detail is not None:
         out_conn.execute(
             """
             INSERT INTO document_detail_bodies (
-                doc_id, detail_title_raw, detail_applied_provisions_raw,
+                document_key, detail_title_raw, detail_applied_provisions_raw,
                 detail_case_number_raw, decision_subtype_raw, body_text_raw, body_sha256
             ) VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
             (
-                doc_id,
+                document_key,
                 parsed_detail.detail_title_raw,
                 parsed_detail.detail_applied_provisions_raw,
                 parsed_detail.detail_case_number_raw,
@@ -294,7 +294,7 @@ def build_parsed_database(
         reader = csv.DictReader(f)
         if reader.fieldnames != _SELECTED_COLUMNS:
             raise ValueError(f"Invalid selected.csv columns: {reader.fieldnames}")
-        manifest_rows = sorted(reader, key=lambda r: r["doc_id"])
+        manifest_rows = sorted(reader, key=lambda r: r["document_key"])
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = out_path.with_name(f".{out_path.name}.tmp.{os.getpid()}")
@@ -314,7 +314,7 @@ def build_parsed_database(
         detail_count = 0
 
         for m in manifest_rows:
-            doc_id = m["doc_id"]
+            document_key = m["document_key"]
             status = m["status"]
             list_run_id = m["list_run_id"]
             list_qkey = m["list_query_key"]
@@ -331,7 +331,7 @@ def build_parsed_database(
                 (list_run_id, list_qkey, list_page_no),
             ).fetchone()
             if sp is None or sp[1] != list_sha:
-                raise ValueError(f"selected.csv mismatch for doc_id={doc_id}: search_page not found or sha mismatch")
+                raise ValueError(f"selected.csv mismatch for document_key={document_key}: search_page not found or sha mismatch")
             list_fetched_at = sp[0]
 
             if list_sha not in parsed_page_cache:
@@ -339,19 +339,19 @@ def build_parsed_database(
             parsed_page = parsed_page_cache[list_sha]
 
             if list_row_pos < 1 or list_row_pos > len(parsed_page.rows):
-                raise ValueError(f"doc_id={doc_id}: invalid list_row_position={list_row_pos}")
+                raise ValueError(f"document_key={document_key}: invalid list_row_position={list_row_pos}")
             list_row = parsed_page.rows[list_row_pos - 1]
-            if list_row.doc_id != doc_id:
+            if list_row.document_key != document_key:
                 raise ValueError(
-                    f"doc_id mismatch at ({list_run_id}, {list_qkey}, p{list_page_no}, row{list_row_pos}): "
-                    f"expected {doc_id}, got {list_row.doc_id}"
+                    f"document_key mismatch at ({list_run_id}, {list_qkey}, p{list_page_no}, row{list_row_pos}): "
+                    f"expected {document_key}, got {list_row.document_key}"
                 )
 
             detail_sha = (m["detail_payload_sha256"] or "").strip() or None
             detail_fetch_id_str = (m["detail_fetch_id"] or "").strip()
             if bool(detail_sha) != bool(detail_fetch_id_str):
                 raise ValueError(
-                    f"Inconsistent detail columns in selected.csv for doc_id={doc_id}: "
+                    f"Inconsistent detail columns in selected.csv for document_key={document_key}: "
                     f"detail_fetch_id={detail_fetch_id_str!r}, detail_payload_sha256={detail_sha!r}"
                 )
 
@@ -359,24 +359,24 @@ def build_parsed_database(
             parsed_detail: Optional[ParsedDetailPage] = None
             if detail_sha:
                 if not detail_fetch_id_str.isdigit():
-                    raise ValueError(f"Invalid detail_fetch_id={detail_fetch_id_str!r} for doc_id={doc_id}")
+                    raise ValueError(f"Invalid detail_fetch_id={detail_fetch_id_str!r} for document_key={document_key}")
                 df = raw_db.conn.execute(
                     """
-                    SELECT fetched_at_utc, payload_sha256, doc_id, is_redirected_to_list
+                    SELECT fetched_at_utc, payload_sha256, document_key, is_redirected_to_list
                     FROM detail_fetches
                     WHERE detail_fetch_id = ?
                     """,
                     (int(detail_fetch_id_str),),
                 ).fetchone()
-                if df is None or df[1] != detail_sha or df[2] != doc_id or df[3] != 0:
-                    raise ValueError(f"Invalid detail_fetch reference in selected.csv for doc_id={doc_id}")
+                if df is None or df[1] != detail_sha or df[2] != document_key or df[3] != 0:
+                    raise ValueError(f"Invalid detail_fetch reference in selected.csv for document_key={document_key}")
                 detail_fetched_at = df[0]
-                parsed_detail = parse_detail_page(raw_db.load_raw_payload(detail_sha), expected_doc_id=doc_id)
+                parsed_detail = parse_detail_page(raw_db.load_raw_payload(detail_sha), expected_document_key=document_key)
                 detail_count += 1
 
             _insert_document_records(
                 out_conn=out_conn,
-                doc_id=doc_id,
+                document_key=document_key,
                 status=status,
                 list_run_id=list_run_id,
                 list_sha=list_sha,
@@ -393,7 +393,7 @@ def build_parsed_database(
         anomaly_count = out_conn.execute("SELECT COUNT(*) FROM document_anomalies").fetchone()[0]
 
         meta = {
-            "schema_version": "1",
+            "schema_version": "2",
             "parser_version": __version__,
             "built_at_utc": timestamp,
             "raw_db_sha256": _file_sha256(raw_path),

@@ -13,6 +13,11 @@ from lxml import etree, html
 from ._html_text import extract_block_body_after_heading
 from .dates import parse_wareki_to_iso
 
+DC005_URL_PREFIX = "https://snk.jftc.go.jp/DC005/"
+SNK_HOST_PREFIX = "https://snk.jftc.go.jp/"
+DOCUMENT_KEY_RE = re.compile(r"^(?:[A-Za-z0-9_]|%[0-9A-F]{2})+$")
+_PCT_HEX_RE = re.compile(r"%[0-9a-fA-F]{2}")
+
 _COUNTS_RE = re.compile(r"検索結果[：:]\s*(\d+)\s*件")
 _DETAIL_ONCLICK_RE = re.compile(r"detail\(\s*'([^']+)'\s*\)")
 _PAGE_CHANGE_RE = re.compile(r"page_change\(\s*(\d+)\s*\)")
@@ -28,6 +33,23 @@ class ParseError(ValueError):
     """Raised when DC004 HTML violates expected structure."""
 
 
+def is_valid_document_key(value: str) -> bool:
+    """Return True iff value conforms to canonical document_key contract (uppercase %XX, no %25)."""
+    if not isinstance(value, str) or not value:
+        return False
+    if "%25" in value:
+        return False
+    return DOCUMENT_KEY_RE.fullmatch(value) is not None
+
+
+def normalize_document_key(raw_key: str) -> str:
+    """Normalize percent-encoding hex digits to uppercase and validate document_key."""
+    normalized = _PCT_HEX_RE.sub(lambda m: m.group(0).upper(), raw_key.strip())
+    if not is_valid_document_key(normalized):
+        raise ParseError(f"Invalid document_key: {raw_key!r}")
+    return normalized
+
+
 @dataclass(frozen=True)
 class AttachmentItem:
     attachment_kind: str
@@ -39,7 +61,7 @@ class AttachmentItem:
 class ListRow:
     row_position: int
     display_ordinal: Optional[int]
-    doc_id: str
+    document_key: str
     detail_url_raw: str
     case_title_raw: str
     category_raw: str
@@ -68,17 +90,21 @@ class ParsedListPage:
     rows: tuple[ListRow, ...]
 
 
-def _extract_doc_id(onclick: Optional[str]) -> tuple[str, str]:
+def _extract_document_key(onclick: Optional[str]) -> tuple[str, str]:
     if not onclick:
         raise ParseError("Missing onclick attribute for detail link")
     m = _DETAIL_ONCLICK_RE.search(onclick)
     if not m:
         raise ParseError(f"Unexpected detail onclick format: {onclick!r}")
     url = m.group(1).strip()
-    doc_id = url.rstrip("/").rsplit("/", 1)[-1]
-    if not doc_id or "/DC005/" not in url:
-        raise ParseError(f"Could not extract doc_id from detail URL: {url!r}")
-    return doc_id, url
+    if not url.startswith(DC005_URL_PREFIX):
+        raise ParseError(f"Unexpected detail URL prefix: {url!r}")
+    raw_key = url[len(DC005_URL_PREFIX):].rstrip("/")
+    if not raw_key or "/" in raw_key:
+        raise ParseError(f"Could not extract document_key from detail URL: {url!r}")
+    document_key = normalize_document_key(raw_key)
+    canonical_url = f"{DC005_URL_PREFIX}{document_key}"
+    return document_key, canonical_url
 
 
 def _strip_leading_colon(text: str) -> str:
@@ -102,7 +128,7 @@ def classify_issuing_body(issuing_body_raw: str, category_raw: str, case_number_
 
 
 def _compute_row_sha256(
-    doc_id: str,
+    document_key: str,
     case_title_raw: str,
     category_raw: str,
     issuing_body_raw: str,
@@ -111,7 +137,7 @@ def _compute_row_sha256(
     attachments: tuple[AttachmentItem, ...],
 ) -> str:
     canonical = {
-        "doc_id": doc_id,
+        "document_key": document_key,
         "case_title_raw": case_title_raw,
         "category_raw": category_raw,
         "issuing_body_raw": issuing_body_raw,
@@ -144,23 +170,23 @@ def _parse_list_row(pos: int, box: html.HtmlElement) -> ListRow:
     subj_links = box.xpath('.//a[contains(@class, "subject")]')
     if not subj_links:
         raise ParseError(f"Row {pos}: missing a.subject element")
-    doc_id, detail_url = _extract_doc_id(subj_links[0].get("onclick"))
+    document_key, detail_url = _extract_document_key(subj_links[0].get("onclick"))
 
     detail_links = box.xpath('.//div[contains(@class, "sResR")]//a[contains(@class, "detail")]')
     if detail_links:
-        detail_doc_id, _ = _extract_doc_id(detail_links[0].get("onclick"))
-        if detail_doc_id != doc_id:
+        detail_key, _ = _extract_document_key(detail_links[0].get("onclick"))
+        if detail_key != document_key:
             raise ParseError(
-                f"Row {pos}: doc_id mismatch between a.subject ({doc_id}) and a.detail ({detail_doc_id})"
+                f"Row {pos}: document_key mismatch between a.subject ({document_key}) and a.detail ({detail_key})"
             )
 
     case_title_raw = "".join(subj_links[0].itertext()).strip()
     if not case_title_raw:
-        raise ParseError(f"Row {pos} ({doc_id}): empty case_title_raw")
+        raise ParseError(f"Row {pos} ({document_key}): empty case_title_raw")
 
     cat_spans = box.xpath('.//div[contains(@class, "sResL_cont")]//h3/span')
     if not cat_spans:
-        raise ParseError(f"Row {pos} ({doc_id}): missing category span in h3")
+        raise ParseError(f"Row {pos} ({document_key}): missing category span in h3")
     category_raw = "".join(cat_spans[0].itertext()).strip()
     raw_cls = cat_spans[0].get("class")
     category_css_class = " ".join(raw_cls.split()) if raw_cls and raw_cls.strip() else None
@@ -215,7 +241,7 @@ def _parse_list_row(pos: int, box: html.HtmlElement) -> ListRow:
     ac_fields = tuple(ac_fields_list)
     attachments = tuple(att_list)
     row_hash = _compute_row_sha256(
-        doc_id=doc_id,
+        document_key=document_key,
         case_title_raw=case_title_raw,
         category_raw=category_raw,
         issuing_body_raw=issuing_body_raw,
@@ -227,7 +253,7 @@ def _parse_list_row(pos: int, box: html.HtmlElement) -> ListRow:
     return ListRow(
         row_position=pos,
         display_ordinal=display_ordinal,
-        doc_id=doc_id,
+        document_key=document_key,
         detail_url_raw=detail_url,
         case_title_raw=case_title_raw,
         category_raw=category_raw,

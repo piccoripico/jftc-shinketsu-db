@@ -71,10 +71,10 @@ class TestCLIEndToEnd(unittest.TestCase):
             self.assertTrue(pub_gz.exists())
 
             conn = sqlite3.connect(parsed_db)
-            anomalies = set(conn.execute("SELECT doc_id, anomaly_code FROM document_anomalies").fetchall())
+            anomalies = set(conn.execute("SELECT document_key, anomaly_code FROM document_anomalies").fetchall())
             self.assertIn(("R080625R08J03000001K", "unparseable_disposition_date"), anomalies)
             iso_val = conn.execute(
-                "SELECT disposition_date_iso FROM documents WHERE doc_id = 'R080625R08J03000001K'"
+                "SELECT disposition_date_iso FROM documents WHERE document_key = 'R080625R08J03000001K'"
             ).fetchone()[0]
             self.assertIsNone(iso_val)
             conn.close()
@@ -88,7 +88,7 @@ class TestCLIEndToEnd(unittest.TestCase):
             ])
             self.assertEqual(r3.returncode, 0, r3.stderr)
             diff_summary = json.loads((diff_dir / "diff_summary.json").read_text(encoding="utf-8"))
-            self.assertEqual(diff_summary["changed_doc_ids"], ["R080625R08J03000001K"])
+            self.assertEqual(diff_summary["changed_document_keys"], ["R080625R08J03000001K"])
             self.assertEqual(diff_summary["added_count"], 0)
             self.assertEqual(diff_summary["removed_count"], 0)
 

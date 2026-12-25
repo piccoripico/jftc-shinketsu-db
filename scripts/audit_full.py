@@ -41,13 +41,13 @@ def main() -> None:
     ah = report["ah_pairs"]
     dl = report["dc005_dl_area"]
     print(
-        f"Stage A: pages={sa.get('page_count')} distinct_docs={sa.get('distinct_doc_id_count')} "
+        f"Stage A: pages={sa.get('page_count')} distinct_docs={sa.get('distinct_document_key_count')} "
         f"raw_fk_errors={sa.get('raw_fk_errors')}"
     )
     print(
-        f"Stage B: fetched={sb.get('fetched_doc_id_count')}/{sb.get('target_doc_id_count')} "
+        f"Stage B: fetched={sb.get('fetched_document_key_count')}/{sb.get('target_document_key_count')} "
         f"ok={sb.get('ok_detail_count')} redirected={sb.get('redirected_to_list_count')} "
-        f"missing={sb.get('missing_doc_id_count')}"
+        f"missing={sb.get('missing_document_key_count')}"
     )
     print(
         f"Parsed DB: docs={pd.get('document_count')} detail_bodies={pd.get('detail_body_count')} "

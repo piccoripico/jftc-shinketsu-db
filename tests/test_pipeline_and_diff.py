@@ -49,7 +49,7 @@ class TestPipelineAndDiff(unittest.TestCase):
         detail_bytes = (FIXTURES / "synthetic_dc005_detail.html").read_bytes()
         db.store_detail_fetch(
             run_id=run_id,
-            doc_id="A060728S59J01000001_",
+            document_key="A060728S59J01000001_",
             request_url="https://snk.jftc.go.jp/DC005/A060728S59J01000001_",
             final_url="https://snk.jftc.go.jp/DC005/A060728S59J01000001_",
             http_status=200,
@@ -107,10 +107,10 @@ class TestPipelineAndDiff(unittest.TestCase):
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0], 10)
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM document_detail_bodies").fetchone()[0], 1)
             pv = conn.execute("SELECT value FROM build_metadata WHERE key = 'parser_version'").fetchone()[0]
-            self.assertEqual(pv, "1.0.0")
-            self.assertEqual(__version__, "1.0.0")
+            self.assertEqual(pv, "2.0.0")
+            self.assertEqual(__version__, "2.0.0")
 
-            anomalies = set(conn.execute("SELECT doc_id, anomaly_code FROM document_anomalies").fetchall())
+            anomalies = set(conn.execute("SELECT document_key, anomaly_code FROM document_anomalies").fetchall())
             self.assertIn(("A101010S60J02000011Z", "suspected_test_data"), anomalies)
             self.assertIn(("H101010S60J02000011Z", "suspected_test_data"), anomalies)
             self.assertIn(("A060728S59J01000001_", "duplicate_a_h_pair"), anomalies)
@@ -125,15 +125,18 @@ class TestPipelineAndDiff(unittest.TestCase):
             self.assertEqual(payload["source"]["license_note"], PUBLIC_SOURCE_LICENSE_NOTE)
             self.assertNotIn("照会中", payload["source"]["license_note"])
             self.assertEqual(len(payload["documents"]), 8)
-            by_id = {d["doc_id"]: d for d in payload["documents"]}
-            self.assertIn("架空事業者4名", by_id["R080625R08J03000001K"]["disposition_summary_raw"])
-            self.assertIn("架空市が発注する土木工事", by_id["R080625R08J03000001K"]["case_summary_raw"])
-            self.assertIn("平成25年7月3日", by_id["R050410R04G01000003_"]["related_remarks_raw"])
-            self.assertEqual(by_id["A060728S59J01000001_"]["decision_subtype_raw"], "審判審決")
-            self.assertNotIn("body_text_raw", by_id["A060728S59J01000001_"])
+            by_key = {d["document_key"]: d for d in payload["documents"]}
+            self.assertIn("架空事業者4名", by_key["R080625R08J03000001K"]["disposition_summary_raw"])
+            self.assertIn("架空市が発注する土木工事", by_key["R080625R08J03000001K"]["case_summary_raw"])
+            self.assertIn("平成25年7月3日", by_key["R050410R04G01000003_"]["related_remarks_raw"])
+            self.assertEqual(by_key["A060728S59J01000001_"]["decision_subtype_raw"], "審判審決")
+            self.assertTrue(by_key["A060728S59J01000001_"]["has_detail_body"])
+            self.assertFalse(by_key["H060728S59J01000001_"]["has_detail_body"])
+            self.assertEqual(payload["public_export_summary"]["documents_with_detail_body_count"], 1)
+            self.assertNotIn("body_text_raw", by_key["A060728S59J01000001_"])
             self.assertNotIn("SYNTHETIC_PRIVATE_BODY_ONLY_MARKER", json.dumps(payload, ensure_ascii=False))
 
-    def test_quarterly_diff_detection_and_report_and_strict_run_id_validation(self):
+    def test_list_run_diff_detection_and_report_and_strict_run_id_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             raw_db_path = t / "snk-raw.sqlite3"
@@ -154,7 +157,7 @@ class TestPipelineAndDiff(unittest.TestCase):
             db.conn.execute(
                 "INSERT INTO search_index_rows ("
                 "run_id, query_key, page_no, row_position, display_ordinal, "
-                "doc_id, detail_url_raw, case_title_raw, category_raw, category_css_class, "
+                "document_key, detail_url_raw, case_title_raw, category_raw, category_css_class, "
                 "issuing_body_raw, case_number_raw, disposition_date_raw, applied_provisions_raw, "
                 "pdf_url_raw, pdf_size_raw, disposition_summary_raw, case_summary_raw, "
                 "related_remarks_raw, row_text_sha256"
@@ -177,20 +180,22 @@ class TestPipelineAndDiff(unittest.TestCase):
                 generate_selected_csv(raw_db_path, "run_incomplete", t / "s2.csv")
 
             same_diff = diff_list_runs(raw_db_path, "run_prev", "run_same")
-            self.assertEqual(same_diff.added_doc_ids, [])
-            self.assertEqual(same_diff.removed_doc_ids, [])
-            self.assertEqual(same_diff.changed_doc_ids, [])
+            self.assertEqual(same_diff.added_document_keys, [])
+            self.assertEqual(same_diff.removed_document_keys, [])
+            self.assertEqual(same_diff.changed_document_keys, [])
 
             next_diff = diff_list_runs(raw_db_path, "run_prev", "run_next")
-            self.assertEqual(next_diff.added_doc_ids, ["R081201R08J11000099K"])
-            self.assertEqual(next_diff.removed_doc_ids, ["R080625R08J03000001K"])
-            self.assertEqual(next_diff.changed_doc_ids, ["R080625R08J11000002K"])
+            self.assertEqual(next_diff.added_document_keys, ["R081201R08J11000099K"])
+            self.assertEqual(next_diff.removed_document_keys, ["R080625R08J03000001K"])
+            self.assertEqual(next_diff.changed_document_keys, ["R080625R08J11000002K"])
 
             diff_dir = t / "diff_out"
             write_diff_reports(next_diff, diff_dir)
             self.assertTrue((diff_dir / "diff_summary.json").exists())
             self.assertTrue((diff_dir / "removed_review_queue.csv").exists())
-            self.assertIn("R080625R08J03000001K", (diff_dir / "removed_review_queue.csv").read_text(encoding="utf-8"))
+            q_text = (diff_dir / "removed_review_queue.csv").read_text(encoding="utf-8")
+            self.assertTrue(q_text.startswith("document_key,prev_run_id,"))
+            self.assertIn("R080625R08J03000001K", q_text)
 
     def test_build_failure_leaves_no_output_db_file_and_rejects_inconsistent_selected(self):
         with tempfile.TemporaryDirectory() as tmp:

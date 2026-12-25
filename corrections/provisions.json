@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "records": [
     {
-      "doc_id": "H020608H02J10000010_",
+      "document_key": "H020608H02J10000010_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -31,7 +31,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "H020608H02J10000011_",
+      "document_key": "H020608H02J10000011_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -60,7 +60,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "H020608H02J10000012_",
+      "document_key": "H020608H02J10000012_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -89,7 +89,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "H020608H02J10000013_",
+      "document_key": "H020608H02J10000013_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -118,7 +118,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "H100130H10J10000001_",
+      "document_key": "H100130H10J10000001_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -147,7 +147,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "H100130H10J10000002_",
+      "document_key": "H100130H10J10000002_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -176,7 +176,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "H100130H10J10000003_",
+      "document_key": "H100130H10J10000003_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -205,7 +205,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "H100130H10J10000004_",
+      "document_key": "H100130H10J10000004_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -234,7 +234,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "H120315H12J10000002_",
+      "document_key": "H120315H12J10000002_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -263,7 +263,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（平成10年公正取引委員会告示第5号）違反を確認済み。"
     },
     {
-      "doc_id": "H120315H12J10000003_",
+      "document_key": "H120315H12J10000003_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -292,7 +292,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（平成10年公正取引委員会告示第5号）違反を確認済み。"
     },
     {
-      "doc_id": "H120315H12J10000004_",
+      "document_key": "H120315H12J10000004_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -321,7 +321,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（平成10年公正取引委員会告示第5号）違反を確認済み。"
     },
     {
-      "doc_id": "H120315H12J10000005_",
+      "document_key": "H120315H12J10000005_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -350,7 +350,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（平成10年公正取引委員会告示第5号）違反を確認済み。"
     },
     {
-      "doc_id": "H140328H14J03000045_",
+      "document_key": "H140328H14J03000045_",
       "expected_applied_provisions_raw": "独禁法7条2",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -389,7 +389,7 @@
       "evidence": "DC005本文で独占禁止法第7条の2に基づく課徴金納付命令と確認済み（「の」脱字）。"
     },
     {
-      "doc_id": "H140726H14J02000007_",
+      "document_key": "H140726H14J02000007_",
       "expected_applied_provisions_raw": "独禁法19条15項",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -457,7 +457,7 @@
       "evidence": "DC005本文「法令の適用」で不公正な取引方法（昭和57年公正取引委員会告示第15号）第15項該当・独占禁止法第19条違反と確認済み。"
     },
     {
-      "doc_id": "H141226H14J02000020_",
+      "document_key": "H141226H14J02000020_",
       "expected_applied_provisions_raw": "独禁法19条12項1号及び19条12項2号",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -564,7 +564,7 @@
       "evidence": "DC005本文「法令の適用」で不公正な取引方法（昭和57年公正取引委員会告示第15号）第12項第1号・第2号該当・独占禁止法第19条違反と確認済み。"
     },
     {
-      "doc_id": "H150131H14J02000023_",
+      "document_key": "H150131H14J02000023_",
       "expected_applied_provisions_raw": "独禁法19条15項",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -632,7 +632,7 @@
       "evidence": "DC005本文「法令の適用」で不公正な取引方法（昭和57年公正取引委員会告示第15号）第15項該当・独占禁止法第19条違反と確認済み。"
     },
     {
-      "doc_id": "H160326H15H02000001_",
+      "document_key": "H160326H15H02000001_",
       "expected_applied_provisions_raw": "89条1項1号,95条1項1号,独禁法3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -756,7 +756,7 @@
       "evidence": "DC005本文「法令の適用」で私的独占の禁止及び公正取引の確保に関する法律89条1項1号・3条等と確認済み。"
     },
     {
-      "doc_id": "H170418H17J10000005_",
+      "document_key": "H170418H17J10000005_",
       "expected_applied_provisions_raw": "景表法4条1項1項，4条2項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -839,7 +839,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第2項みなし規定および同条第1項第1号違反と確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H170802H17J10000006_",
+      "document_key": "H170802H17J10000006_",
       "expected_applied_provisions_raw": "景表法4条1項2項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -888,7 +888,7 @@
       "evidence": "DC005本文「法令の適用」で不当景品類及び不当表示防止法第4条第1項第2号違反と確認済み（「2号」の「2項」誤植）。"
     },
     {
-      "doc_id": "H170908H17J10000007_",
+      "document_key": "H170908H17J10000007_",
       "expected_applied_provisions_raw": "景表法4条1項1項，4条2項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -971,7 +971,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第2項みなし規定および同条第1項第1号違反と確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H171013H17J10000008_",
+      "document_key": "H171013H17J10000008_",
       "expected_applied_provisions_raw": "景表法4条1項1項，",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1020,7 +1020,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H171013H17J10000009_",
+      "document_key": "H171013H17J10000009_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1069,7 +1069,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H171027H17J10000010_",
+      "document_key": "H171027H17J10000010_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1118,7 +1118,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H171027H17J10000011_",
+      "document_key": "H171027H17J10000011_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1167,7 +1167,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H171115H17J10000012_",
+      "document_key": "H171115H17J10000012_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1216,7 +1216,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H171116H17J10000013_",
+      "document_key": "H171116H17J10000013_",
       "expected_applied_provisions_raw": "景表法4条1項3項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1265,7 +1265,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第3号違反と確認済み（「3号」の「3項」誤植）。"
     },
     {
-      "doc_id": "H171216H17J10000014_",
+      "document_key": "H171216H17J10000014_",
       "expected_applied_provisions_raw": "景表法4条1項1項，4条2項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1348,7 +1348,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第2項みなし規定および同条第1項第1号違反と確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H171226H17J10000014_",
+      "document_key": "H171226H17J10000014_",
       "expected_applied_provisions_raw": "景表法4条1項1項，4条2項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1431,7 +1431,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第2項みなし規定および同条第1項第1号違反と確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H171226H17J10000015_",
+      "document_key": "H171226H17J10000015_",
       "expected_applied_provisions_raw": "景表法4条1項1項，4条2項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1514,7 +1514,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第2項みなし規定および同条第1項第1号違反と確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H171226H17J10000016_",
+      "document_key": "H171226H17J10000016_",
       "expected_applied_provisions_raw": "景表法4条1項1項，4条2項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1597,7 +1597,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第2項みなし規定および同条第1項第1号違反と確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180124H18J10000001_",
+      "document_key": "H180124H18J10000001_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1646,7 +1646,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180313H18J10000002_",
+      "document_key": "H180313H18J10000002_",
       "expected_applied_provisions_raw": "景表法4条1項3項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1695,7 +1695,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第3号違反と確認済み（「3号」の「3項」誤植）。"
     },
     {
-      "doc_id": "H180313H18J10000003_",
+      "document_key": "H180313H18J10000003_",
       "expected_applied_provisions_raw": "景表法4条1項3項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1744,7 +1744,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第3号違反と確認済み（「3号」の「3項」誤植）。"
     },
     {
-      "doc_id": "H180323H18J10000004_",
+      "document_key": "H180323H18J10000004_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1793,7 +1793,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180323H18J10000005_",
+      "document_key": "H180323H18J10000005_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1842,7 +1842,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180323H18J10000006_",
+      "document_key": "H180323H18J10000006_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1891,7 +1891,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180323H18J10000007_",
+      "document_key": "H180323H18J10000007_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1940,7 +1940,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180323H18J10000008_",
+      "document_key": "H180323H18J10000008_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -1989,7 +1989,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180323H18J10000009_",
+      "document_key": "H180323H18J10000009_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -2038,7 +2038,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180323H18J10000010_",
+      "document_key": "H180323H18J10000010_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -2087,7 +2087,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180323H18J10000011_",
+      "document_key": "H180323H18J10000011_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -2136,7 +2136,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H180323H18J10000012_",
+      "document_key": "H180323H18J10000012_",
       "expected_applied_provisions_raw": "景表法4条1項1項",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -2185,7 +2185,7 @@
       "evidence": "DC005本文「法令の適用」で景品表示法第4条第1項第1号違反と明記されていることを確認済み（「1号」の「1項」誤植）。"
     },
     {
-      "doc_id": "H210121H20G05000073_",
+      "document_key": "H210121H20G05000073_",
       "expected_applied_provisions_raw": "独禁法63徐",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -2224,7 +2224,7 @@
       "evidence": "DC005本文主文で審決執行免除保証金の没取決定（独占禁止法第63条）と確認済み（「条」の「徐」誤植）。"
     },
     {
-      "doc_id": "H240302H24J11000007_",
+      "document_key": "H240302H24J11000007_",
       "expected_applied_provisions_raw": "19条（2条9項4号）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2300,7 +2300,7 @@
       "evidence": "DC005本文で独占禁止法第20条第2項に基づく排除措置命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H241026H23G09000024_",
+      "document_key": "H241026H23G09000024_",
       "expected_applied_provisions_raw": "独占禁止３条後段，独占禁止法７条の２",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2377,7 +2377,7 @@
       "evidence": "DC005本文で私的独占の禁止及び公正取引の確保に関する法律3条・7条の2違反事案と確認済み。"
     },
     {
-      "doc_id": "H241109H23G09000016_",
+      "document_key": "H241109H23G09000016_",
       "expected_applied_provisions_raw": "独占禁止３条後段，独占禁止法７条の２",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2454,7 +2454,7 @@
       "evidence": "DC005本文で私的独占の禁止及び公正取引の確保に関する法律3条・7条の2違反事案と確認済み。"
     },
     {
-      "doc_id": "H260203H26J03000090_",
+      "document_key": "H260203H26J03000090_",
       "expected_applied_provisions_raw": "独禁法7の2",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -2493,7 +2493,7 @@
       "evidence": "DC005本文冒頭で独占禁止法第7条の2第1項に基づく課徴金納付命令と確認済み（「条」脱字）。"
     },
     {
-      "doc_id": "H260318H26J03000102_",
+      "document_key": "H260318H26J03000102_",
       "expected_applied_provisions_raw": "独禁法7の2",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -2532,7 +2532,7 @@
       "evidence": "DC005本文冒頭で独占禁止法第7条の2第1項に基づく課徴金納付命令と確認済み（「条」脱字）。"
     },
     {
-      "doc_id": "H260605H26J03000113_",
+      "document_key": "H260605H26J03000113_",
       "expected_applied_provisions_raw": "独禁法20の6",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -2571,7 +2571,7 @@
       "evidence": "DC005本文冒頭で独占禁止法第20条の6に基づく課徴金納付命令と確認済み（「条」脱字）。"
     },
     {
-      "doc_id": "H260605H26J11000010_",
+      "document_key": "H260605H26J11000010_",
       "expected_applied_provisions_raw": "20条2項",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2613,7 +2613,7 @@
       "evidence": "DC005本文で独占禁止法第20条第2項に基づく排除措置命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H290329H29J11000007_",
+      "document_key": "H290329H29J11000007_",
       "expected_applied_provisions_raw": "19条（一般指定12項）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2681,7 +2681,7 @@
       "evidence": "DC005本文で独占禁止法第20条に基づく排除措置命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H291212H29J11000008_",
+      "document_key": "H291212H29J11000008_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2725,7 +2725,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H291212H29J11000009_",
+      "document_key": "H291212H29J11000009_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2769,7 +2769,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300112H30J11000001_",
+      "document_key": "H300112H30J11000001_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2813,7 +2813,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300112H30J11000002_",
+      "document_key": "H300112H30J11000002_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2857,7 +2857,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300112H30J11000003_",
+      "document_key": "H300112H30J11000003_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2901,7 +2901,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300112H30J11000004_",
+      "document_key": "H300112H30J11000004_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2945,7 +2945,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300209H30J11000005_",
+      "document_key": "H300209H30J11000005_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -2989,7 +2989,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300220H30J11000006_",
+      "document_key": "H300220H30J11000006_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3033,7 +3033,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300223H30J11000007_",
+      "document_key": "H300223H30J11000007_",
       "expected_applied_provisions_raw": "19条（一般指定4項）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3101,7 +3101,7 @@
       "evidence": "DC005本文で独占禁止法第20条に基づく排除措置命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300309H30J11000008_",
+      "document_key": "H300309H30J11000008_",
       "expected_applied_provisions_raw": "8条3号",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3143,7 +3143,7 @@
       "evidence": "DC005本文で独占禁止法第8条の2第1項に基づく排除措置命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300328H30J11000009_",
+      "document_key": "H300328H30J11000009_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3187,7 +3187,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300328H30J11000010_",
+      "document_key": "H300328H30J11000010_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3231,7 +3231,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300328H30J11000011_",
+      "document_key": "H300328H30J11000011_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3275,7 +3275,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300614H30J11000012_",
+      "document_key": "H300614H30J11000012_",
       "expected_applied_provisions_raw": "19条（一般指定14項）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3343,7 +3343,7 @@
       "evidence": "DC005本文で独占禁止法第20条に基づく排除措置命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300712H30J11000013_",
+      "document_key": "H300712H30J11000013_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3387,7 +3387,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300726H30J11000014_",
+      "document_key": "H300726H30J11000014_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3431,7 +3431,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300726H30J11000015_",
+      "document_key": "H300726H30J11000015_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3475,7 +3475,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H300726H30J11000016_",
+      "document_key": "H300726H30J11000016_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3519,7 +3519,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H301003H30J11000017_",
+      "document_key": "H301003H30J11000017_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3563,7 +3563,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H301018H30J11000018_",
+      "document_key": "H301018H30J11000018_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3607,7 +3607,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "H301018H30J11000019_",
+      "document_key": "H301018H30J11000019_",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3651,7 +3651,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "R011126H25J01000022_",
+      "document_key": "R011126H25J01000022_",
       "expected_applied_provisions_raw": "66条3項，66条2項（7条の2〔3条後段〕），51条3項",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -3826,7 +3826,7 @@
       "evidence": "DC005本文で平成25年改正前の独占禁止法に基づく課徴金納付命令審判事件と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "R030805R02G01000032K",
+      "document_key": "R030805R02G01000032K",
       "expected_applied_provisions_raw": "独禁法３条後段、独禁法７条２",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -3903,7 +3903,7 @@
       "evidence": "世紀東急工業・課徴金納付命令取消請求事件（一審・控訴審・上告審）であり、訴訟対象処分が独占禁止法第7条の2に基づく課徴金納付命令のみであることをDC005本文および事件名で確認済み（「の」脱字）。"
     },
     {
-      "doc_id": "R040329R04G10000071K",
+      "document_key": "R040329R04G10000071K",
       "expected_applied_provisions_raw": "独禁法7条2",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -3947,7 +3947,7 @@
       "evidence": "DC005本文で独占禁止法第7条第2項に基づく排除措置命令のみの執行停止申立事件と確認済み（「項」脱字）。"
     },
     {
-      "doc_id": "R040608R03G02000226K",
+      "document_key": "R040608R03G02000226K",
       "expected_applied_provisions_raw": "独禁法３条後段、独禁法７条２",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -4024,7 +4024,7 @@
       "evidence": "世紀東急工業・課徴金納付命令取消請求事件（一審・控訴審・上告審）であり、訴訟対象処分が独占禁止法第7条の2に基づく課徴金納付命令のみであることをDC005本文および事件名で確認済み（「の」脱字）。"
     },
     {
-      "doc_id": "R041110R04G06000277K",
+      "document_key": "R041110R04G06000277K",
       "expected_applied_provisions_raw": "独禁法３条後段、独禁法７条２",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -4101,7 +4101,7 @@
       "evidence": "世紀東急工業・課徴金納付命令取消請求事件（一審・控訴審・上告審）であり、訴訟対象処分が独占禁止法第7条の2に基づく課徴金納付命令のみであることをDC005本文および事件名で確認済み（「の」脱字）。"
     },
     {
-      "doc_id": "R060515R06J11000004K",
+      "document_key": "R060515R06J11000004K",
       "expected_applied_provisions_raw": "19条（一般指定12項）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4169,7 +4169,7 @@
       "evidence": "DC005本文で独占禁止法第20条に基づく排除措置命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "R060515R06J11000005K",
+      "document_key": "R060515R06J11000005K",
       "expected_applied_provisions_raw": "19条（一般指定12項）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4237,7 +4237,7 @@
       "evidence": "DC005本文で独占禁止法第20条に基づく排除措置命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "R071126R07J11000014K",
+      "document_key": "R071126R07J11000014K",
       "expected_applied_provisions_raw": "8条1号",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4279,7 +4279,7 @@
       "evidence": "DC005本文で独占禁止法第8条の2第2項に基づく排除措置命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "R071219R07J11000015K",
+      "document_key": "R071219R07J11000015K",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4323,7 +4323,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "R080422R08J11000001K",
+      "document_key": "R080422R08J11000001K",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4367,7 +4367,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "R080625R08J03000003K",
+      "document_key": "R080625R08J03000003K",
       "expected_applied_provisions_raw": "7条の2第1項",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4409,7 +4409,7 @@
       "evidence": "DC005本文で独占禁止法第7条の2第1項に基づく課徴金納付命令と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "R080625R08J11000002K",
+      "document_key": "R080625R08J11000002K",
       "expected_applied_provisions_raw": "3条後段",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4453,7 +4453,7 @@
       "evidence": "DC005本文で独占禁止法に基づく排除措置命令等と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "S320307S32J02000002_",
+      "document_key": "S320307S32J02000002_",
       "expected_applied_provisions_raw": "第19条（旧一般指定第3項）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4521,7 +4521,7 @@
       "evidence": "DC005本文で昭和22年法律第54号私的独占禁止法に基づく勧告審決と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "S340706S34J02000001_",
+      "document_key": "S340706S34J02000001_",
       "expected_applied_provisions_raw": "独禁法第8条項第1号",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -4570,7 +4570,7 @@
       "evidence": "DC005本文「法の適用」で私的独占禁止法第8条第1項第1号違反と確認済み（「第1」脱字）。"
     },
     {
-      "doc_id": "S460114S46J10000002_",
+      "document_key": "S460114S46J10000002_",
       "expected_applied_provisions_raw": "懸賞制限告示、業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4620,7 +4620,7 @@
       "evidence": "DC005本文で懸賞制限告示（昭和37年告示第5号）およびカラーテレビ業における景品類の提供に関する事項の制限（告示第8号）違反を確認済み。"
     },
     {
-      "doc_id": "S470311S47J10000006_",
+      "document_key": "S470311S47J10000006_",
       "expected_applied_provisions_raw": "景表法4条1号景、表法4条2号",
       "correction_reason": "citation_boundary_misread",
       "citations": [
@@ -4700,7 +4700,7 @@
       "evidence": "DC005本文で不当景品類及び不当表示防止法違反排除命令と確認済み（読点位置の誤植）。"
     },
     {
-      "doc_id": "S480611S48J10000012_",
+      "document_key": "S480611S48J10000012_",
       "expected_applied_provisions_raw": "懸賞制限告示、業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4750,7 +4750,7 @@
       "evidence": "DC005本文で懸賞制限告示（昭和37年告示第5号）およびカラーテレビ業における景品類の提供に関する事項の制限（昭和44年告示第8号）違反を確認済み。"
     },
     {
-      "doc_id": "S480926S48J10000027_",
+      "document_key": "S480926S48J10000027_",
       "expected_applied_provisions_raw": "懸賞制限告示、業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4821,7 +4821,7 @@
       "evidence": "DC005本文で懸賞制限告示（昭和37年告示第5号）、カラーテレビ業制限告示（昭和44年告示第8号）およびルームクーラー業制限告示（昭和44年告示第6号）違反を確認済み。"
     },
     {
-      "doc_id": "S491024S49J10000021_",
+      "document_key": "S491024S49J10000021_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4850,7 +4850,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S491024S49J10000022_",
+      "document_key": "S491024S49J10000022_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4879,7 +4879,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S491024S49J10000023_",
+      "document_key": "S491024S49J10000023_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4908,7 +4908,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S500226S50J10000001_",
+      "document_key": "S500226S50J10000001_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -4937,7 +4937,7 @@
       "evidence": "DC005本文で即席めん類業における景品類の提供に関する事項の制限（昭和41年公正取引委員会告示第11号）違反を確認済み。"
     },
     {
-      "doc_id": "S511008S51J02000019_",
+      "document_key": "S511008S51J02000019_",
       "expected_applied_provisions_raw": "独禁法19条（旧1般指定8項）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5007,7 +5007,7 @@
       "evidence": "DC005本文で独占禁止法勧告審決と確認済み（「一」の数字「1」誤植）。"
     },
     {
-      "doc_id": "S520620S52J10000008_",
+      "document_key": "S520620S52J10000008_",
       "expected_applied_provisions_raw": "懸賞制限告示",
       "correction_reason": "law_period_mismatch",
       "citations": [
@@ -5036,7 +5036,7 @@
       "evidence": "処分日は昭和52年4月1日以降だが、DC005本文で昭和52年告示第3号附則第2項により昭和37年公正取引委員会告示第5号違反と明記されていることを確認済み。"
     },
     {
-      "doc_id": "S520620S52J10000009_",
+      "document_key": "S520620S52J10000009_",
       "expected_applied_provisions_raw": "懸賞制限告示",
       "correction_reason": "law_period_mismatch",
       "citations": [
@@ -5065,7 +5065,7 @@
       "evidence": "処分日は昭和52年4月1日以降だが、DC005本文で昭和52年告示第3号附則第2項により昭和37年公正取引委員会告示第5号違反と明記されていることを確認済み。"
     },
     {
-      "doc_id": "S520718S52J10000010_",
+      "document_key": "S520718S52J10000010_",
       "expected_applied_provisions_raw": "懸賞制限告示",
       "correction_reason": "law_period_mismatch",
       "citations": [
@@ -5094,7 +5094,7 @@
       "evidence": "処分日は昭和52年4月1日以降だが、DC005本文で昭和52年告示第3号附則第2項により昭和37年公正取引委員会告示第5号違反と明記されていることを確認済み。"
     },
     {
-      "doc_id": "S520906S52J10000012_",
+      "document_key": "S520906S52J10000012_",
       "expected_applied_provisions_raw": "懸賞制限告示、業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5165,7 +5165,7 @@
       "evidence": "DC005本文で昭和37年告示第5号（経過適用）、雑誌業懸賞制限告示（昭和44年告示第18号）および雑誌業景品制限告示（昭和52年告示第4号）違反を確認済み。"
     },
     {
-      "doc_id": "S520906S52J10000013_",
+      "document_key": "S520906S52J10000013_",
       "expected_applied_provisions_raw": "懸賞制限告示、業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5236,7 +5236,7 @@
       "evidence": "DC005本文で昭和37年告示第5号（経過適用）、雑誌業懸賞制限告示（昭和44年告示第18号）および雑誌業景品制限告示（昭和52年告示第4号）違反を確認済み。"
     },
     {
-      "doc_id": "S530406S53J10000004_",
+      "document_key": "S530406S53J10000004_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5265,7 +5265,7 @@
       "evidence": "DC005本文で雑誌業における景品類の提供に関する事項の制限（昭和52年公正取引委員会告示第4号）違反を確認済み。"
     },
     {
-      "doc_id": "S530421S53J10000008_",
+      "document_key": "S530421S53J10000008_",
       "expected_applied_provisions_raw": "一般消費者制限告示、業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5315,7 +5315,7 @@
       "evidence": "DC005本文「法令の適用」で一般消費者制限告示（昭和52年告示第5号）およびカラーテレビ業における景品類の提供に関する事項の制限（昭和44年公正取引委員会告示第8号）第1項違反を確認済み。"
     },
     {
-      "doc_id": "S550910S53J01000001_",
+      "document_key": "S550910S53J01000001_",
       "expected_applied_provisions_raw": "景表法19条（一般指定の7該当）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5385,7 +5385,7 @@
       "evidence": "DC005本文で昭和53年（判）第1号私的独占の禁止及び公正取引の確保に関する法律違反審決事件と確認済み（景表法は独禁法の誤記）。"
     },
     {
-      "doc_id": "S560317S54J01000004_",
+      "document_key": "S560317S54J01000004_",
       "expected_applied_provisions_raw": "景表法8条1項4号及び5号（一般指定の11該当）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5504,7 +5504,7 @@
       "evidence": "DC005本文で私的独占の禁止及び公正取引の確保に関する法律第53条の3同意審決と確認済み（景表法は独禁法の誤記）。"
     },
     {
-      "doc_id": "S560701S52J01000003_",
+      "document_key": "S560701S52J01000003_",
       "expected_applied_provisions_raw": "違反法条19条（一般指定の7及び8該当）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5603,7 +5603,7 @@
       "evidence": "DC005本文で独占禁止法違反審決（昭和56年・旧一般指定適用期）と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "S560702S56J02000011_",
+      "document_key": "S560702S56J02000011_",
       "expected_applied_provisions_raw": "違反法条3条",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5640,7 +5640,7 @@
       "evidence": "DC005本文で独占禁止法第48条勧告審決と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "S560707S56J02000012_",
+      "document_key": "S560707S56J02000012_",
       "expected_applied_provisions_raw": "違反法条19条（一般指定の7及び8該当）",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5739,7 +5739,7 @@
       "evidence": "DC005本文で独占禁止法違反審決（昭和56年・旧一般指定適用期）と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "S561201S56J02000014_",
+      "document_key": "S561201S56J02000014_",
       "expected_applied_provisions_raw": "違反法条3条",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5776,7 +5776,7 @@
       "evidence": "DC005本文で独占禁止法第48条勧告審決と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "S570216S57J02000001_",
+      "document_key": "S570216S57J02000001_",
       "expected_applied_provisions_raw": "違反法条8条1項1号",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5823,7 +5823,7 @@
       "evidence": "DC005本文で独占禁止法第48条勧告審決（事業者団体違反）と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "S570226S57J02000002_",
+      "document_key": "S570226S57J02000002_",
       "expected_applied_provisions_raw": "違反法条8条1項1号",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5870,7 +5870,7 @@
       "evidence": "DC005本文で独占禁止法第48条勧告審決（事業者団体違反）と確認済み（法令名省略の補完）。"
     },
     {
-      "doc_id": "S570728S57J02000010_",
+      "document_key": "S570728S57J02000010_",
       "expected_applied_provisions_raw": "独禁法条3条",
       "correction_reason": "provision_address_misread",
       "citations": [
@@ -5909,7 +5909,7 @@
       "evidence": "DC005本文で独占禁止法勧告審決と確認済み（「条」重複誤植）。"
     },
     {
-      "doc_id": "S590131S59J10000001_",
+      "document_key": "S590131S59J10000001_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5938,7 +5938,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S590131S59J10000002_",
+      "document_key": "S590131S59J10000002_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5967,7 +5967,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S590131S59J10000003_",
+      "document_key": "S590131S59J10000003_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -5996,7 +5996,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S591031S59J10000018_",
+      "document_key": "S591031S59J10000018_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6025,7 +6025,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S591031S59J10000019_",
+      "document_key": "S591031S59J10000019_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6054,7 +6054,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S591031S59J10000020_",
+      "document_key": "S591031S59J10000020_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6083,7 +6083,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S600207S60J10000001_",
+      "document_key": "S600207S60J10000001_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6112,7 +6112,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S600207S60J10000002_",
+      "document_key": "S600207S60J10000002_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6141,7 +6141,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S600207S60J10000003_",
+      "document_key": "S600207S60J10000003_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6170,7 +6170,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S600207S60J10000004_",
+      "document_key": "S600207S60J10000004_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6199,7 +6199,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S600207S60J10000005_",
+      "document_key": "S600207S60J10000005_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6228,7 +6228,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S600207S60J10000006_",
+      "document_key": "S600207S60J10000006_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6257,7 +6257,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S600207S60J10000007_",
+      "document_key": "S600207S60J10000007_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6286,7 +6286,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S600207S60J10000008_",
+      "document_key": "S600207S60J10000008_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6315,7 +6315,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S610303S61J10000001_",
+      "document_key": "S610303S61J10000001_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [
@@ -6344,7 +6344,7 @@
       "evidence": "DC005本文で新聞業における景品類の提供に関する事項の制限（昭和39年公正取引委員会告示第15号）違反を確認済み。"
     },
     {
-      "doc_id": "S610303S61J10000002_",
+      "document_key": "S610303S61J10000002_",
       "expected_applied_provisions_raw": "業種別制限告示",
       "correction_reason": "reference_identified_from_court_record",
       "citations": [

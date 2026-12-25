@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jftc-shinketsu-db"
-version = "1.0.0"
+version = "2.0.0"
 description = "Structured dataset tooling, deterministic parser, instrument catalog, and verified corrections for the JFTC Shinketsu Database"
 readme = "README.md"
 license = {text = "MIT"}

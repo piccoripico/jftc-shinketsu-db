@@ -25,36 +25,36 @@ class ParsedDetailPage:
     body_sha256: str
 
 
-def parse_detail_page(raw_bytes: bytes, expected_doc_id: str) -> ParsedDetailPage:
+def parse_detail_page(raw_bytes: bytes, expected_document_key: str) -> ParsedDetailPage:
     """Parse DC005 HTML strictly; fail fast if redirected to DC004 or missing structure."""
     try:
         doc = html.fromstring(raw_bytes.decode("utf-8"))
     except (UnicodeDecodeError, etree.ParserError, etree.XMLSyntaxError, ValueError) as exc:
-        raise DetailParseError(f"{expected_doc_id}: failed to decode/parse HTML: {exc}") from exc
+        raise DetailParseError(f"{expected_document_key}: failed to decode/parse HTML: {exc}") from exc
 
     titles = doc.xpath("//title/text()")
     title_str = "".join(titles).strip()
     if "検索結果一覧表示画面" in title_str:
-        raise DetailParseError(f"{expected_doc_id}: redirected to DC004 list screen")
+        raise DetailParseError(f"{expected_document_key}: redirected to DC004 list screen")
 
     if not doc.xpath('//h2[contains(@class, "h_title")]'):
-        raise DetailParseError(f"{expected_doc_id}: missing h2.h_title")
+        raise DetailParseError(f"{expected_document_key}: missing h2.h_title")
 
     h_conts = doc.xpath('//div[contains(@class, "h_cont")]')
     if not h_conts:
-        raise DetailParseError(f"{expected_doc_id}: missing div.h_cont")
+        raise DetailParseError(f"{expected_document_key}: missing div.h_cont")
     hc = h_conts[0]
 
     h2s = hc.xpath("./h2")
     if not h2s:
-        raise DetailParseError(f"{expected_doc_id}: missing title h2 inside div.h_cont")
+        raise DetailParseError(f"{expected_document_key}: missing title h2 inside div.h_cont")
     detail_title = "".join(h2s[0].itertext()).strip()
     if not detail_title:
-        raise DetailParseError(f"{expected_doc_id}: empty title h2 inside div.h_cont")
+        raise DetailParseError(f"{expected_document_key}: empty title h2 inside div.h_cont")
 
     divs = [c for c in hc if isinstance(c.tag, str) and c.tag.lower() == "div"]
     if not divs:
-        raise DetailParseError(f"{expected_doc_id}: no content div blocks inside div.h_cont")
+        raise DetailParseError(f"{expected_document_key}: no content div blocks inside div.h_cont")
 
     subtype_idx: Optional[int] = None
     decision_subtype: Optional[str] = None
@@ -86,7 +86,7 @@ def parse_detail_page(raw_bytes: bytes, expected_doc_id: str) -> ParsedDetailPag
 
     body_text = "\n\n".join(body_parts)
     if not body_text:
-        raise DetailParseError(f"{expected_doc_id}: empty detail body text")
+        raise DetailParseError(f"{expected_document_key}: empty detail body text")
 
     body_sha256 = hashlib.sha256(body_text.encode("utf-8")).hexdigest()
     return ParsedDetailPage(

@@ -152,18 +152,18 @@ class RawArchiveDB:
         ).fetchall()
         return {int(r[0]) for r in rows}
 
-    def get_list_run_doc_ids(self, list_run_id: str) -> list[str]:
+    def get_list_run_document_keys(self, list_run_id: str) -> list[str]:
         rows = self.conn.execute(
-            "SELECT DISTINCT doc_id FROM search_index_rows WHERE run_id = ? ORDER BY doc_id ASC",
+            "SELECT DISTINCT document_key FROM search_index_rows WHERE run_id = ? ORDER BY document_key ASC",
             (list_run_id,),
         ).fetchall()
         if not rows:
             raise ValueError(f"No search_index_rows found for list_run_id={list_run_id!r}")
         return [str(r[0]) for r in rows]
 
-    def get_fetched_detail_doc_ids(self, run_id: str) -> set[str]:
+    def get_fetched_detail_document_keys(self, run_id: str) -> set[str]:
         rows = self.conn.execute(
-            "SELECT DISTINCT doc_id FROM detail_fetches WHERE run_id = ?",
+            "SELECT DISTINCT document_key FROM detail_fetches WHERE run_id = ?",
             (run_id,),
         ).fetchall()
         return {str(r[0]) for r in rows}
@@ -214,7 +214,7 @@ class RawArchiveDB:
                 """
                 INSERT INTO search_index_rows (
                     run_id, query_key, page_no, row_position, display_ordinal,
-                    doc_id, detail_url_raw, case_title_raw, category_raw, category_css_class,
+                    document_key, detail_url_raw, case_title_raw, category_raw, category_css_class,
                     issuing_body_raw, case_number_raw, disposition_date_raw, applied_provisions_raw,
                     pdf_url_raw, pdf_size_raw, disposition_summary_raw, case_summary_raw,
                     related_remarks_raw, row_text_sha256
@@ -226,7 +226,7 @@ class RawArchiveDB:
                     page_no,
                     r.row_position,
                     r.display_ordinal,
-                    r.doc_id,
+                    r.document_key,
                     r.detail_url_raw,
                     r.case_title_raw,
                     r.category_raw,
@@ -249,7 +249,7 @@ class RawArchiveDB:
     def store_detail_fetch(
         self,
         run_id: str,
-        doc_id: str,
+        document_key: str,
         request_url: str,
         final_url: str,
         http_status: int,
@@ -262,13 +262,13 @@ class RawArchiveDB:
         cur = self.conn.execute(
             """
             INSERT INTO detail_fetches (
-                run_id, doc_id, request_url, final_url, http_status,
+                run_id, document_key, request_url, final_url, http_status,
                 is_redirected_to_list, fetched_at_utc, payload_sha256
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 run_id,
-                doc_id,
+                document_key,
                 request_url,
                 final_url,
                 http_status,

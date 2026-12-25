@@ -14,3 +14,6 @@ data/verification/
 *.sqlite3-wal
 *.sqlite3-shm
 *.db
+
+# Local-only operational tools
+/tools/

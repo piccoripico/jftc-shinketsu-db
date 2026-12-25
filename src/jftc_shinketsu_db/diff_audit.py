@@ -1,4 +1,4 @@
-"""Quarterly list-run diff audit (added / removed review queue / changed)."""
+"""List-run diff audit (added / removed review queue / changed)."""
 
 from __future__ import annotations
 
@@ -18,26 +18,26 @@ class ListRunDiff:
     curr_run_id: str
     prev_doc_count: int
     curr_doc_count: int
-    added_doc_ids: list[str]
-    removed_doc_ids: list[str]
-    changed_doc_ids: list[str]
+    added_document_keys: list[str]
+    removed_document_keys: list[str]
+    changed_document_keys: list[str]
 
 
 def _load_run_doc_hashes(raw_db: RawArchiveDB, run_id: str) -> dict[str, str]:
     raw_db.require_completed_run(run_id, expected_modes=("list_full", "list_probe"))
     rows = raw_db.conn.execute(
         """
-        SELECT doc_id, row_text_sha256
+        SELECT document_key, row_text_sha256
         FROM search_index_rows
         WHERE run_id = ?
-        ORDER BY doc_id ASC, query_key ASC, page_no ASC, row_position ASC
+        ORDER BY document_key ASC, query_key ASC, page_no ASC, row_position ASC
         """,
         (run_id,),
     ).fetchall()
     result: dict[str, str] = {}
-    for doc_id, row_hash in rows:
-        if doc_id not in result:
-            result[doc_id] = row_hash
+    for document_key, row_hash in rows:
+        if document_key not in result:
+            result[document_key] = row_hash
     return result
 
 
@@ -60,9 +60,9 @@ def diff_list_runs(raw_db_path: Path | str, prev_run_id: str, curr_run_id: str) 
         curr_run_id=curr_run_id,
         prev_doc_count=len(prev_map),
         curr_doc_count=len(curr_map),
-        added_doc_ids=added,
-        removed_doc_ids=removed,
-        changed_doc_ids=changed,
+        added_document_keys=added,
+        removed_document_keys=removed,
+        changed_document_keys=changed,
     )
 
 
@@ -75,12 +75,12 @@ def write_diff_reports(diff: ListRunDiff, output_dir: Path | str) -> None:
         "curr_run_id": diff.curr_run_id,
         "prev_doc_count": diff.prev_doc_count,
         "curr_doc_count": diff.curr_doc_count,
-        "added_count": len(diff.added_doc_ids),
-        "removed_count": len(diff.removed_doc_ids),
-        "changed_count": len(diff.changed_doc_ids),
-        "added_doc_ids": diff.added_doc_ids,
-        "removed_doc_ids": diff.removed_doc_ids,
-        "changed_doc_ids": diff.changed_doc_ids,
+        "added_count": len(diff.added_document_keys),
+        "removed_count": len(diff.removed_document_keys),
+        "changed_count": len(diff.changed_document_keys),
+        "added_document_keys": diff.added_document_keys,
+        "removed_document_keys": diff.removed_document_keys,
+        "changed_document_keys": diff.changed_document_keys,
     }
     atomic_write_text(
         out / "diff_summary.json",
@@ -89,7 +89,7 @@ def write_diff_reports(diff: ListRunDiff, output_dir: Path | str) -> None:
 
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
-    writer.writerow(["doc_id", "prev_run_id", "curr_run_id", "review_status", "notes"])
-    for doc_id in diff.removed_doc_ids:
-        writer.writerow([doc_id, diff.prev_run_id, diff.curr_run_id, "pending_review", ""])
+    writer.writerow(["document_key", "prev_run_id", "curr_run_id", "review_status", "notes"])
+    for document_key in diff.removed_document_keys:
+        writer.writerow([document_key, diff.prev_run_id, diff.curr_run_id, "pending_review", ""])
     atomic_write_text(out / "removed_review_queue.csv", buf.getvalue())

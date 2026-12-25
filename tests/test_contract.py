@@ -5,16 +5,16 @@ from pathlib import Path
 
 from jftc_shinketsu_db import __version__
 from jftc_shinketsu_db.corrections import load_provision_corrections, load_record_corrections
+from jftc_shinketsu_db.list_parser import is_valid_document_key
 from jftc_shinketsu_db.provisions_parser import load_instrument_catalog
-from jftc_shinketsu_db.public_export import PUBLIC_SOURCE_LICENSE_NOTE
+from jftc_shinketsu_db.public_export import PUBLIC_SCHEMA_VERSION, PUBLIC_SOURCE_LICENSE_NOTE
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DISALLOWED_IMPORTS = {"playwright"}
+DISALLOWED_IMPORTS = {"playwright", "jftc_shinketsu_db_ops"}
 
 BILINGUAL_DOC_PAIRS = (
     ("README.md", "README.en.md", "README.en.md", "README.md"),
     ("docs/SPEC.md", "docs/SPEC.en.md", "SPEC.en.md", "SPEC.md"),
-    ("docs/sources.md", "docs/sources.en.md", "sources.en.md", "sources.md"),
 )
 
 
@@ -93,7 +93,7 @@ class TestRepositoryContract(unittest.TestCase):
 
     def test_gitignore_and_pyproject_are_consistent(self):
         gi = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
-        for required in ("data/raw/", "data/work/", "*.sqlite3"):
+        for required in ("data/raw/", "data/work/", "*.sqlite3", "/tools/"):
             self.assertIn(required, gi)
 
         pyproject_text = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
@@ -101,10 +101,11 @@ class TestRepositoryContract(unittest.TestCase):
         m = re.search(r'^version\s*=\s*"([^"]+)"', pyproject_text, re.MULTILINE)
         self.assertIsNotNone(m)
         assert m is not None
-        self.assertEqual(m.group(1), "1.0.0")
-        self.assertEqual(__version__, "1.0.0")
+        self.assertEqual(m.group(1), "2.0.0")
+        self.assertEqual(__version__, "2.0.0")
+        self.assertEqual(PUBLIC_SCHEMA_VERSION, 4)
 
-    def test_license_and_docs_are_consistent_for_v1_0_0(self):
+    def test_license_and_docs_are_consistent_for_v2_0_0(self):
         license_text = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
         self.assertIn("MIT License", license_text)
         self.assertIn("Copyright (c) 2026 piccoripico", license_text)
@@ -115,16 +116,33 @@ class TestRepositoryContract(unittest.TestCase):
         )
         self.assertNotIn("照会中", PUBLIC_SOURCE_LICENSE_NOTE)
 
-        for rel in ("README.md", "docs/SPEC.md", "docs/sources.md"):
+        # Consolidated into README; docs/sources*.md must not exist
+        self.assertFalse((REPO_ROOT / "docs" / "sources.md").exists())
+        self.assertFalse((REPO_ROOT / "docs" / "sources.en.md").exists())
+
+        for rel in ("README.md", "docs/SPEC.md"):
             text = (REPO_ROOT / rel).read_text(encoding="utf-8")
-            for forbidden in ("照会中", "ドラフト", "適用確認後", "v0.5.0", "v0.5.1", "想定する", "jftc-shinketsu-db-ops"):
+            for forbidden in (
+                "照会中",
+                "ドラフト",
+                "適用確認後",
+                "v0.5.0",
+                "v0.5.1",
+                "v1.0.0",
+                "想定する",
+                "jftc-shinketsu-db-ops",
+                "doc_id",
+                "alternate_doc_ids",
+                "3か月",
+                "定期更新",
+            ):
                 self.assertNotIn(forbidden, text, f"Found {forbidden!r} in {rel}")
 
-        # License table appears only in docs/sources.md (no duplicate table in docs/SPEC.md)
+        # License table appears only in README.md (no duplicate table in docs/SPEC.md)
         spec_text = (REPO_ROOT / "docs/SPEC.md").read_text(encoding="utf-8")
         self.assertNotIn("| 区分 | 対象 |", spec_text)
-        sources_text = (REPO_ROOT / "docs/sources.md").read_text(encoding="utf-8")
-        self.assertIn("| 区分 | 対象 |", sources_text)
+        readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("| 区分 | 対象 |", readme_text)
 
     def test_bilingual_docs_exist_are_equivalent_and_clean(self):
         forbidden_en = (
@@ -133,9 +151,14 @@ class TestRepositoryContract(unittest.TestCase):
             "inquiry",
             "v0.5.0",
             "v0.5.1",
+            "v1.0.0",
             "jftc-shinketsu-db-ops",
             "playwright",
             "crawler",
+            "doc_id",
+            "alternate_doc_ids",
+            "quarterly",
+            "periodic",
         )
         for ja_rel, en_rel, ja_to_en_link, en_to_ja_link in BILINGUAL_DOC_PAIRS:
             ja_path = REPO_ROOT / ja_rel
@@ -146,11 +169,9 @@ class TestRepositoryContract(unittest.TestCase):
             ja_text = ja_path.read_text(encoding="utf-8")
             en_text = en_path.read_text(encoding="utf-8")
 
-            # Mutual language switchers
             self.assertIn(f"日本語 | [English]({ja_to_en_link})", ja_text)
             self.assertIn(f"[日本語]({en_to_ja_link}) | English", en_text)
 
-            # Structural parity: exact heading outline, code blocks, and inline code identifiers
             self.assertEqual(
                 _markdown_heading_levels(ja_text),
                 _markdown_heading_levels(en_text),
@@ -167,7 +188,6 @@ class TestRepositoryContract(unittest.TestCase):
                 f"Inline code identifier mismatch between {ja_rel} and {en_rel}",
             )
 
-            # Relative markdown links resolve to existing repository files
             for doc_path, doc_text in ((ja_path, ja_text), (en_path, en_text)):
                 for rel_target in _relative_markdown_links(doc_text):
                     resolved = (doc_path.parent / rel_target).resolve()
@@ -176,19 +196,18 @@ class TestRepositoryContract(unittest.TestCase):
                         f"Broken relative link {rel_target!r} in {doc_path.relative_to(REPO_ROOT)}",
                     )
 
-            # English cleanliness check
             en_lower = en_text.lower()
             for term in forbidden_en:
                 self.assertNotIn(term, en_lower, f"Found forbidden term {term!r} in {en_rel}")
 
-        # License table appears only in docs/sources.en.md (no duplicate table in docs/SPEC.en.md)
+        # License table appears only in README.en.md (no duplicate table in docs/SPEC.en.md)
         spec_en_text = (REPO_ROOT / "docs/SPEC.en.md").read_text(encoding="utf-8")
         self.assertNotIn("| Category | Scope |", spec_en_text)
-        sources_en_text = (REPO_ROOT / "docs/sources.en.md").read_text(encoding="utf-8")
-        self.assertIn("| Category | Scope |", sources_en_text)
-        self.assertIn("MIT License", sources_en_text)
-        self.assertIn("CC BY 4.0", sources_en_text)
-        self.assertIn("PDL 1.0", sources_en_text)
+        readme_en_text = (REPO_ROOT / "README.en.md").read_text(encoding="utf-8")
+        self.assertIn("| Category | Scope |", readme_en_text)
+        self.assertIn("MIT License", readme_en_text)
+        self.assertIn("CC BY 4.0", readme_en_text)
+        self.assertIn("PDL 1.0", readme_en_text)
 
     def test_repo_corrections_records_json_is_valid(self):
         rules = load_record_corrections(REPO_ROOT / "corrections" / "records.json")
@@ -197,6 +216,8 @@ class TestRepositoryContract(unittest.TestCase):
         corrects = [r for r in rules.values() if r.action == "correct"]
         self.assertEqual(len(excludes), 2)
         self.assertEqual(len(corrects), 16)
+        for key in rules:
+            self.assertTrue(is_valid_document_key(key), f"Invalid document_key in records.json: {key!r}")
 
     def test_repo_instruments_and_provision_corrections_are_valid(self):
         catalog = load_instrument_catalog(REPO_ROOT / "config" / "instruments.json")
@@ -206,6 +227,8 @@ class TestRepositoryContract(unittest.TestCase):
             valid_law_keys=set(catalog.keys()),
         )
         self.assertEqual(len(prov_rules), 127)
+        for key in prov_rules:
+            self.assertTrue(is_valid_document_key(key), f"Invalid document_key in provisions.json: {key!r}")
         self.assertEqual(
             prov_rules["R040329R04G10000071K"].citations[0]["layer_3_provision"]["path"],
             [{"Article": {"Num": "7"}}, {"Paragraph": {"Num": "2"}}],

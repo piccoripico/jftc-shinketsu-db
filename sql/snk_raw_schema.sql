@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS search_index_rows (
     page_no                 INTEGER NOT NULL,
     row_position            INTEGER NOT NULL CHECK (row_position >= 1),
     display_ordinal         INTEGER,
-    doc_id                  TEXT NOT NULL,
+    document_key            TEXT NOT NULL,
     detail_url_raw          TEXT NOT NULL,
     case_title_raw          TEXT NOT NULL,
     category_raw            TEXT NOT NULL,
@@ -70,15 +70,15 @@ CREATE TABLE IF NOT EXISTS search_index_rows (
         REFERENCES search_pages(run_id, query_key, page_no)
 );
 
-CREATE INDEX IF NOT EXISTS idx_search_index_rows_run_doc
-    ON search_index_rows(run_id, doc_id);
-CREATE INDEX IF NOT EXISTS idx_search_index_rows_doc
-    ON search_index_rows(doc_id);
+CREATE INDEX IF NOT EXISTS idx_search_index_rows_run_key
+    ON search_index_rows(run_id, document_key);
+CREATE INDEX IF NOT EXISTS idx_search_index_rows_key
+    ON search_index_rows(document_key);
 
 CREATE TABLE IF NOT EXISTS detail_fetches (
     detail_fetch_id       INTEGER PRIMARY KEY AUTOINCREMENT,
     run_id                TEXT NOT NULL REFERENCES crawl_runs(run_id),
-    doc_id                TEXT NOT NULL,
+    document_key          TEXT NOT NULL,
     request_url           TEXT NOT NULL,
     final_url             TEXT NOT NULL,
     http_status           INTEGER NOT NULL,
@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS detail_fetches (
     payload_sha256        TEXT NOT NULL REFERENCES raw_payloads(sha256)
 );
 
-CREATE INDEX IF NOT EXISTS idx_detail_fetches_doc_time
-    ON detail_fetches(doc_id, fetched_at_utc);
+CREATE INDEX IF NOT EXISTS idx_detail_fetches_key_time
+    ON detail_fetches(document_key, fetched_at_utc);
 CREATE INDEX IF NOT EXISTS idx_detail_fetches_run
     ON detail_fetches(run_id);
