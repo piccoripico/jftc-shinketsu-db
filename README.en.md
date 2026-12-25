@@ -49,4 +49,3 @@ python -m scripts.diff_runs --raw-db data/raw/snk-raw.sqlite3 --prev-run <PREV_R
 
 - **Source material**: Created by processing data from the Japan Fair Trade Commission "Shinketsu Database" (`https://snk.jftc.go.jp/`; not an official JFTC publication).
 - **Modifications**: Extracts bibliographic metadata, applied statutory provisions (structured into three layers), official URLs, attached PDF links, observability flags (`has_pdf`, `has_detail_body`), and the three list-summary fields, applying exact-match deduplication and corrections backed by primary evidence (attribution and modification notice are also recorded in `source` inside the distributed JSON).
-- **Attribution in downstream use**: When referencing the distributed dataset from another dataset or project, attribute both the underlying source (PDL 1.0) and the processed/corrected portions of this project (CC BY 4.0).
